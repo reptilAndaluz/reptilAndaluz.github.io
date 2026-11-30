@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicios de Clase · JavaScript DWECL</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+</head>
+<body>
+  <main class="card">
+    <div class="nav-links">
+      <a class="volver" href="../index.html">← Índice de ejercicios</a>
+      <a class="volver" href="../../visor.html?f=dwecl/ejerciciosClase/decorador.js" style="color: var(--texto-muted);">
+        Ver en Visor de Código ↗
+      </a>
+    </div>
+
+    <div class="badge">DWECL · Ejercicios de Clase</div>
+    <h1>Ejercicios de Clase en JavaScript</h1>
+    <p class="enunciado">
+      Prácticas desarrolladas durante las sesiones de clase sobre patrones avanzados en JavaScript: aplicación manual de decoradores sobre descriptores de propiedades (<code>Object.getOwnPropertyDescriptor</code>, <code>Object.defineProperty</code>) y medición de rendimiento con <code>performance.now()</code>.
+    </p>
+
+    <div class="exercises-grid">
+      <article class="exercise-item" id="decorador">
+        <div>
+          <div class="exercise-header">
+            <span class="exercise-tag">CLASE 1</span>
+            <span class="exercise-file">decorador.js</span>
+          </div>
+          <h3 class="exercise-title">Decorador medidor de tiempo</h3>
+          <p class="exercise-desc">
+            Aplica el decorador <code>medirTiempo</code> sobre el método <code>sumar(a, b)</code> de la clase <code>Calculadora</code> mediante <code>Object.defineProperty</code> y mide su tiempo de ejecución.
+          </p>
+          <div class="inputs-row">
+            <label>
+              Operando A
+              <input type="number" id="input-a" value="5" step="any">
+            </label>
+            <label>
+              Operando B
+              <input type="number" id="input-b" value="3" step="any">
+            </label>
+          </div>
+        </div>
+        <div class="exercise-actions">
+          <button type="button" id="btn-run-decorador">▶ Ejecutar</button>
+          <button type="button" id="btn-clear" class="btn-secondary">Limpiar</button>
+          <a href="../../visor.html?f=dwecl/ejerciciosClase/decorador.js" class="btn-outline">Código</a>
+        </div>
+      </article>
+    </div>
+
+    <h2>
+      <span>Salida de Consola</span>
+      <span style="font-size:0.8rem; font-weight:normal; color:var(--texto-muted);" id="status-text">Listo</span>
+    </h2>
+    <div id="resultado" class="salida" aria-live="polite"><span class="salida-vacia">// Pulsa en "Ejecutar" para probar el decorador sobre Calculadora.sumar</span></div>
+    <p class="nota">Abre las DevTools (F12) → Consola para ver también las salidas nativas de JavaScript.</p>
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const salida = document.getElementById('resultado');
+      const statusText = document.getElementById('status-text');
+      const inputA = document.getElementById('input-a');
+      const inputB = document.getElementById('input-b');
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function logOutput(prefix, args) {
+        const text = Array.from(args).map(function(item) {
+          if (typeof item === 'object' && item !== null) return JSON.stringify(item, null, 2);
+          return String(item);
+        }).join(' ');
+
+        if (salida.querySelector('.salida-vacia')) {
+          salida.innerHTML = '';
+        }
+
+        const line = document.createElement('div');
+        line.style.marginBottom = '0.35rem';
+        const timestamp = new Date().toLocaleTimeString();
+        line.innerHTML = '<span style="color:#7ee787; font-weight:600;">[' + timestamp + '] [' + prefix + ']</span> ' + escapeHtml(text);
+        salida.appendChild(line);
+        salida.scrollTop = salida.scrollHeight;
+      }
+
+      // Lógica de decorador.js
+      function medirTiempo(target, propertyKey, descriptor) {
+        const originalMethod = descriptor.value;
+        descriptor.value = function (...args) {
+          const startTime = performance.now();
+          const result = originalMethod.apply(this, args);
+          const endTime = performance.now();
+          console.log(`La función ${propertyKey} tardó ${endTime - startTime} ms en ejecutarse.`);
+          return result;
+        };
+        return descriptor;
+      }
+
+      class Calculadora {
+        sumar(a, b) {
+          return a + b;
+        }
+
+        restar(b, a) {
+          return b - a;
+        }
+      }
+
+      const descriptor = Object.getOwnPropertyDescriptor(Calculadora.prototype, 'sumar');
+      medirTiempo(Calculadora.prototype, 'sumar', descriptor);
+      Object.defineProperty(Calculadora.prototype, 'sumar', descriptor);
+
+      const calculadora = new Calculadora();
+
+      function runDecorador() {
+        const card = document.getElementById('decorador');
+        if (card) card.classList.add('active');
+        statusText.textContent = 'Ejecutando decorador.js...';
+
+        const a = Number(inputA.value);
+        const b = Number(inputB.value);
+        const origLog = console.log;
+        try {
+          console.log = function() {
+            logOutput('DECORADOR', arguments);
+            origLog.apply(console, arguments);
+          };
+
+          const resultado = calculadora.sumar(Number.isNaN(a) ? 5 : a, Number.isNaN(b) ? 3 : b);
+          console.log(`Resultado: ${resultado}`);
+          statusText.textContent = 'Ejecución completada';
+        } finally {
+          console.log = origLog;
+        }
+      }
+
+      document.getElementById('btn-run-decorador').addEventListener('click', runDecorador);
+
+      document.getElementById('btn-clear').addEventListener('click', function() {
+        salida.innerHTML = '<span class="salida-vacia">// Salida limpia. Pulsa en "Ejecutar" para probar el decorador.</span>';
+        statusText.textContent = 'Listo';
+      });
+
+      function handleHash() {
+        if (window.location.hash.toLowerCase() === '#decorador') {
+          runDecorador();
+          const targetEl = document.getElementById('decorador');
+          if (targetEl) {
+            try {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (e) {
+              targetEl.scrollIntoView();
+            }
+          }
+        }
+      }
+
+      window.addEventListener('load', handleHash);
+      window.addEventListener('hashchange', handleHash);
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        handleHash();
+      }
+    })();
+  </script>
+</body>
+</html>
