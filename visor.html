@@ -1047,7 +1047,19 @@
     files.push({ path: "dwecl/kata_asincroniaJS/codekata6.js", size: 400, type: "blob" });
     files.push({ path: "dwecl/kata_asincroniaJS/codekata7.js", size: 1100, type: "blob" });
     files.push({ path: "dwecl/kata_asincroniaJS/codekata9.js", size: 1050, type: "blob" });
+    files.push({ path: "dwecl/ejerciciosClase/index.html", size: 4200, type: "blob" });
+    files.push({ path: "dwecl/ejerciciosClase/style.css", size: 3600, type: "blob" });
+    files.push({ path: "dwecl/ejerciciosClase/decorador.js", size: 844, type: "blob" });
     return files;
+  }
+
+  const SUBPROJECT_PREFIXES = [
+    { name: "kata_asincroniaJS", prefix: "dwecl/kata_asincroniaJS" },
+    { name: "ejerciciosClase", prefix: "dwecl/ejerciciosClase" }
+  ];
+
+  function findSubprojectForPath(filePath) {
+    return SUBPROJECT_PREFIXES.find(function(sp) { return filePath.startsWith(sp.prefix); }) || null;
   }
 
   function analyzeProjects() {
@@ -1064,12 +1076,12 @@
       }
       state.projects[group].push(file);
 
-      if (file.path.startsWith("dwecl/kata_asincroniaJS")) {
-        const kataGroup = "kata_asincroniaJS";
-        if (!state.projects[kataGroup]) {
-          state.projects[kataGroup] = [];
+      var subproj = findSubprojectForPath(file.path);
+      if (subproj) {
+        if (!state.projects[subproj.name]) {
+          state.projects[subproj.name] = [];
         }
-        state.projects[kataGroup].push(file);
+        state.projects[subproj.name].push(file);
       }
     });
   }
@@ -1124,8 +1136,9 @@
   }
 
   function selectProjectForFile(filePath) {
-    if (filePath.startsWith("dwecl/kata_asincroniaJS") && state.projects["kata_asincroniaJS"]) {
-      selectProject("kata_asincroniaJS");
+    var subproj = findSubprojectForPath(filePath);
+    if (subproj && state.projects[subproj.name]) {
+      selectProject(subproj.name);
       return;
     }
     var parts = filePath.split("/");
@@ -1189,8 +1202,9 @@
       
       var badge = getBadgeClass(file.path);
       var displayPath = file.path;
-      if (state.activeProject === "kata_asincroniaJS") {
-        displayPath = displayPath.replace(/^dwecl\/kata_asincroniaJS\/?/, "");
+      var activeSubproj = SUBPROJECT_PREFIXES.find(function(sp) { return sp.name === state.activeProject; });
+      if (activeSubproj) {
+        displayPath = displayPath.replace(new RegExp("^" + activeSubproj.prefix + "/?"), "");
         if (!displayPath) displayPath = "index.html";
       } else if (state.activeProject !== "Todos los archivos" && state.activeProject !== "Raíz / General") {
         if (displayPath.startsWith(state.activeProject + "/")) {
@@ -1258,6 +1272,13 @@
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, kataIndex);
       state.currentHtmlTarget = kataIndex;
+    } else if (filePath.startsWith("dwecl/ejerciciosClase")) {
+      var claseAnchor = filePath.endsWith("decorador.js") ? "#decorador" : "";
+      var claseIndex = "dwecl/ejerciciosClase/index.html" + claseAnchor;
+      dom.btnLaunchPreview.classList.remove("hidden");
+      dom.btnOpenExternal.classList.remove("hidden");
+      dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, claseIndex);
+      state.currentHtmlTarget = claseIndex;
     } else {
       var currentProjFiles = state.projects[state.activeProject] || [];
       var projectIndex = currentProjFiles.find(function(f) { return f.path.endsWith("index.html"); });
