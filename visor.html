@@ -1017,7 +1017,7 @@
             return;
           }
         }
-        selectProject("EjerciciosRepaso");
+        selectProject("dwecl");
         showToast("Modo local activo para reptilAndaluz.github.io");
         return;
       }
@@ -1030,25 +1030,23 @@
       { path: "index.html", size: 18000, type: "blob" },
       { path: "visor.html", size: 56000, type: "blob" },
       { path: "assets/css/portfolio.css", size: 15000, type: "blob" },
-      { path: "dwecl/index.html", size: 6000, type: "blob" },
-      { path: "EjerciciosRepaso/index.html", size: 10000, type: "blob" }
+      { path: "dwecl/index.html", size: 6000, type: "blob" }
     ];
     for (var i = 1; i <= 21; i++) {
-      files.push({ path: "EjerciciosRepaso/ejercicio" + i + "/index.html", size: 1000, type: "blob" });
-      files.push({ path: "EjerciciosRepaso/ejercicio" + i + "/script.js", size: 1500, type: "blob" });
-      files.push({ path: "EjerciciosRepaso/ejercicio" + i + "/style.css", size: 2000, type: "blob" });
+      files.push({ path: "dwecl/ejercicio" + i + "/index.html", size: 1000, type: "blob" });
+      files.push({ path: "dwecl/ejercicio" + i + "/script.js", size: 1500, type: "blob" });
+      files.push({ path: "dwecl/ejercicio" + i + "/style.css", size: 2000, type: "blob" });
     }
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/index.html", size: 4500, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/style.css", size: 3000, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata1.js", size: 300, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata2.js", size: 200, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata3.js", size: 300, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata4.js", size: 300, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata5.js", size: 500, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata6.js", size: 400, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata7.js", size: 1100, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata8.js", size: 1100, type: "blob" });
-    files.push({ path: "EjerciciosRepaso/kata_asincroniaJS/asincronia/codekata9.js", size: 1050, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/index.html", size: 4500, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/style.css", size: 3000, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata1.js", size: 300, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata2.js", size: 200, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata3.js", size: 300, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata4.js", size: 300, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata5.js", size: 500, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata6.js", size: 400, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata7.js", size: 1100, type: "blob" });
+    files.push({ path: "dwecl/kata_asincroniaJS/codekata9.js", size: 1050, type: "blob" });
     return files;
   }
 
@@ -1066,7 +1064,7 @@
       }
       state.projects[group].push(file);
 
-      if (file.path.startsWith("EjerciciosRepaso/kata_asincroniaJS")) {
+      if (file.path.startsWith("dwecl/kata_asincroniaJS")) {
         const kataGroup = "kata_asincroniaJS";
         if (!state.projects[kataGroup]) {
           state.projects[kataGroup] = [];
@@ -1126,7 +1124,7 @@
   }
 
   function selectProjectForFile(filePath) {
-    if (filePath.startsWith("EjerciciosRepaso/kata_asincroniaJS") && state.projects["kata_asincroniaJS"]) {
+    if (filePath.startsWith("dwecl/kata_asincroniaJS") && state.projects["kata_asincroniaJS"]) {
       selectProject("kata_asincroniaJS");
       return;
     }
@@ -1192,7 +1190,7 @@
       var badge = getBadgeClass(file.path);
       var displayPath = file.path;
       if (state.activeProject === "kata_asincroniaJS") {
-        displayPath = displayPath.replace(/^EjerciciosRepaso\/kata_asincroniaJS\/?/, "");
+        displayPath = displayPath.replace(/^dwecl\/kata_asincroniaJS\/?/, "");
         if (!displayPath) displayPath = "index.html";
       } else if (state.activeProject !== "Todos los archivos" && state.activeProject !== "Raíz / General") {
         if (displayPath.startsWith(state.activeProject + "/")) {
@@ -1252,10 +1250,10 @@
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = externalPagesUrl;
       state.currentHtmlTarget = filePath;
-    } else if (filePath.startsWith("EjerciciosRepaso/kata_asincroniaJS")) {
+    } else if (filePath.startsWith("dwecl/kata_asincroniaJS")) {
       var kataNumMatch = filePath.match(/codekata(\d+)\.js$/);
       var kataAnchor = kataNumMatch ? ("#kata-" + kataNumMatch[1]) : "";
-      var kataIndex = "EjerciciosRepaso/kata_asincroniaJS/index.html" + kataAnchor;
+      var kataIndex = "dwecl/kata_asincroniaJS/index.html" + kataAnchor;
       dom.btnLaunchPreview.classList.remove("hidden");
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, kataIndex);
