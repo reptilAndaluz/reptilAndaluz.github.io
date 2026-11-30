@@ -1,5 +1,6 @@
 'use strict';
 
+// Plantilla HTML multilínea simulando la ficha de un producto
 let inputHtml = `<!DOCTYPE html>
 <html>
     <head></head>
@@ -18,6 +19,7 @@ let inputHtml = `<!DOCTYPE html>
     </body>
 </html>`;
 
+/** Clase encargada de extraer un fragmento de HTML mediante un patrón RegExp. */
 class Extractor {
     #value;
 
@@ -25,16 +27,19 @@ class Extractor {
         this.#value = this.#extract(html, pattern);
     }
 
+    // Getter público para acceder al valor privado extraído
     get value() {
         return
     }
 
+    // Método privado (#) que ejecuta la expresión regular y devuelve el primer grupo
     #extract(html, pattern) {
         let capture = pattern.exec(html);
         return capture[1];
     }
 }
 
+/** Modelo Product con propiedades privadas y getters de solo lectura. */
 class Product {
     #title;
     #image;
@@ -53,6 +58,7 @@ class Product {
     }
 }
 
+// Instanciamos Extractor buscando el atributo src de la etiqueta <img>
 let image = new Extractor(inputHtml, new RegExp(/<img src="(?<image>.*)"\/>/));
 
 console.log(image);
