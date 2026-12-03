@@ -1,0 +1,22 @@
+{
+  "name": "fundamentos-js-alumnos",
+  "version": "1.0.0",
+  "description": "Fundamentos de JavaScript - versión alumnos (TDD, tests en rojo)",
+  "main": "js/consola.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "jest": {
+    "testEnvironment": "node"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.0"
+  }
+}
