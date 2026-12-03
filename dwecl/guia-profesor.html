@@ -28,6 +28,10 @@
       margin-top: 1.5rem;
     }
 
+    .section-title-midu svg {
+      flex-shrink: 0;
+    }
+
     .step-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -370,18 +374,18 @@ npx jest --listTests</code></pre>
           <h3 class="step-title">Mover cada archivo <code class="inline-code">.test.js</code> a la carpeta del alumno</h3>
         </div>
         <p class="step-text">
-          Cada alumno organiza sus carpetas de distinta forma (<code class="inline-code">dwecl/ejercicio1/</code>, <code class="inline-code">EjerciciosRepaso/ejercicio01/</code> o todo en <code class="inline-code">js/</code>). En una estructura modular con carpetas <code class="inline-code">ejercicio1..ejercicio21</code> sin ceros a la izquierda, mueve cada test y elimina la carpeta vacía <code class="inline-code">tests/</code>:
+          Cada alumno organiza sus carpetas de distinta forma (<code class="inline-code">dwecl/ejercicios/ejercicio-01/</code>, <code class="inline-code">dwecl/ejercicio1/</code> o todo en <code class="inline-code">js/</code>). Con la estructura modular ordenada <code class="inline-code">ejercicio-01..ejercicio-21</code>, mueve cada test a su carpeta y elimina la carpeta vacía <code class="inline-code">tests/</code>:
         </p>
         <div class="code-wrap">
-          <div class="code-toolbar"><span>bash · Traslado masivo de tests (ejercicio1 .. ejercicio21)</span><button type="button" class="copy-btn">Copiar</button></div>
+          <div class="code-toolbar"><span>bash · Traslado masivo de tests (ejercicio-01 .. ejercicio-21)</span><button type="button" class="copy-btn">Copiar</button></div>
           <pre><code>for i in $(seq 1 21); do
   padded=$(printf "%02d" "$i")
-  mv "dwecl/fundamentos-js/tests/ejercicio-${padded}/ejercicio-${padded}.test.js" "dwecl/ejercicio${i}/"
+  mv "dwecl/fundamentos-js/tests/ejercicio-${padded}/ejercicio-${padded}.test.js" "dwecl/ejercicios/ejercicio-${padded}/"
 done
 rm -rf dwecl/fundamentos-js/tests</code></pre>
         </div>
         <p class="step-text" style="margin-bottom: 0;">
-          <em>Variante si el alumno usa ceros a la izquierda (<code class="inline-code">ejercicio-01/</code>):</em> sustituye <code class="inline-code">dwecl/ejercicio${i}/</code> por <code class="inline-code">dwecl/ejercicio-${padded}/</code>. Si el alumno mantiene todos los JS en una carpeta <code class="inline-code">js/</code>, deja <code class="inline-code">tests/</code> en su sitio original.
+          <em>Variante si el alumno no usa ceros a la izquierda (<code class="inline-code">ejercicio1/</code>):</em> sustituye <code class="inline-code">dwecl/ejercicios/ejercicio-${padded}/</code> por <code class="inline-code">dwecl/ejercicio${i}/</code>. Si el alumno mantiene todos los JS en una carpeta <code class="inline-code">js/</code>, deja <code class="inline-code">tests/</code> en su sitio original.
         </p>
       </article>
 
@@ -423,7 +427,7 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) {
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
-          Paso 06 · Cómo Modificar cada <code class="inline-code">.test.js</code> según el Caso del Alumno
+          <span>Paso 06 · Cómo Modificar cada <code class="inline-code">.test.js</code> según el Caso del Alumno</span>
         </h2>
         <div class="accent-underline"></div>
       </div>
