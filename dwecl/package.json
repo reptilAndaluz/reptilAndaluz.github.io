@@ -1,8 +1,7 @@
 {
   "name": "fundamentos-js-alumnos",
   "version": "1.0.0",
-  "description": "Fundamentos de JavaScript - versión alumnos (TDD, tests en rojo)",
-  "main": "js/consola.js",
+  "description": "Fundamentos de JavaScript - ejercicios y tests unitarios (Jest)",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",
