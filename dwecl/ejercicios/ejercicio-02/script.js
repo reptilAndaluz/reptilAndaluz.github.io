@@ -1,5 +1,8 @@
 'use strict';
 
+const { crearMostrar } =
+  typeof require !== 'undefined' ? require('../../shared/utils.js') : window.DweclUtils;
+
 const TAMANO = 100;
 function generarArray() {
   return Array.from({ length: TAMANO }, () => Math.floor(Math.random() * 101));
@@ -10,13 +13,7 @@ function filtrarRango(lista, min, max) {
 
 const salida = typeof document !== 'undefined' ? document.getElementById('resultado') : null;
 
-function mostrar(texto) {
-  if (salida) {
-    salida.textContent = texto; // textContent evita inyección de HTML (XSS)
-  } else {
-    console.log(texto);
-  }
-}
+const mostrar = crearMostrar(salida);
 
 function ejecutar() {
   const datos = generarArray();

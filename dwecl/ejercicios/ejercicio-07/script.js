@@ -1,5 +1,8 @@
 'use strict';
 
+const { crearMostrar } =
+  typeof require !== 'undefined' ? require('../../shared/utils.js') : window.DweclUtils;
+
 function contarVocales(palabra) {
   const vocales = 'aeiou';
   // normalize + regex: quita tildes para que "é" cuente como "e"
@@ -15,13 +18,7 @@ function contarVocales(palabra) {
 
 const salida = typeof document !== 'undefined' ? document.getElementById('resultado') : null;
 
-function mostrar(texto) {
-  if (salida) {
-    salida.textContent = texto; // textContent evita inyección de HTML (XSS)
-  } else {
-    console.log(texto);
-  }
-}
+const mostrar = crearMostrar(salida);
 
 function ejecutar() {
   const palabra = document.getElementById('palabra').value.trim();

@@ -1,5 +1,8 @@
 'use strict';
 
+const { crearMostrar } =
+  typeof require !== 'undefined' ? require('../../shared/utils.js') : window.DweclUtils;
+
 function azar(min, max) {
   const inferior = Math.ceil(Math.min(min, max));
   const superior = Math.floor(Math.max(min, max));
@@ -8,13 +11,7 @@ function azar(min, max) {
 
 const salida = typeof document !== 'undefined' ? document.getElementById('resultado') : null;
 
-function mostrar(texto) {
-  if (salida) {
-    salida.textContent = texto; // textContent evita inyección de HTML (XSS)
-  } else {
-    console.log(texto);
-  }
-}
+const mostrar = crearMostrar(salida);
 
 function ejecutar() {
   const min = Number(document.getElementById('min').value);

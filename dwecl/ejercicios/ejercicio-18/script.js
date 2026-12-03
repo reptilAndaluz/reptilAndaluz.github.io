@@ -1,5 +1,8 @@
 'use strict';
 
+const { crearMostrar } =
+  typeof require !== 'undefined' ? require('../../shared/utils.js') : window.DweclUtils;
+
 function palabraMasLarga(frase) {
   const palabras = frase.trim().split(/\s+/).filter((p) => p !== '');
   let masLarga = '';
@@ -13,13 +16,7 @@ function palabraMasLarga(frase) {
 
 const salida = typeof document !== 'undefined' ? document.getElementById('resultado') : null;
 
-function mostrar(texto) {
-  if (salida) {
-    salida.textContent = texto; // textContent evita inyección de HTML (XSS)
-  } else {
-    console.log(texto);
-  }
-}
+const mostrar = crearMostrar(salida);
 
 function ejecutar() {
   const palabra = palabraMasLarga(document.getElementById('frase').value);

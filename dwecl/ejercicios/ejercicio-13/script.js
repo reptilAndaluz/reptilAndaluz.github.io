@@ -1,5 +1,8 @@
 'use strict';
 
+const { crearMostrar } =
+  typeof require !== 'undefined' ? require('../../shared/utils.js') : window.DweclUtils;
+
 function contarPalabras(frase) {
   // split(/\s+/) tolera varios espacios; filter elimina cadenas vacías
   return frase.trim().split(/\s+/).filter((p) => p !== '').length;
@@ -7,13 +10,7 @@ function contarPalabras(frase) {
 
 const salida = typeof document !== 'undefined' ? document.getElementById('resultado') : null;
 
-function mostrar(texto) {
-  if (salida) {
-    salida.textContent = texto; // textContent evita inyección de HTML (XSS)
-  } else {
-    console.log(texto);
-  }
-}
+const mostrar = crearMostrar(salida);
 
 function ejecutar() {
   const frase = document.getElementById('frase').value;

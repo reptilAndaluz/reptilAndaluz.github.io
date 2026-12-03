@@ -1,11 +1,8 @@
 'use strict';
 
-function leerNumeros(texto) {
-  return texto.split(',').map((s) => s.trim()).filter((s) => s !== '').map(Number);
-}
-function sonValidos(lista) {
-  return lista.length > 0 && lista.every(Number.isFinite);
-}
+const { crearMostrar, leerNumeros, sonValidos } =
+  typeof require !== 'undefined' ? require('../../shared/utils.js') : window.DweclUtils;
+
 function ordenar(lista) {
   // [...lista] copia el array para no mutar el original; sin comparador, sort() ordenaría como texto
   return [...lista].sort((a, b) => a - b);
@@ -13,13 +10,7 @@ function ordenar(lista) {
 
 const salida = typeof document !== 'undefined' ? document.getElementById('resultado') : null;
 
-function mostrar(texto) {
-  if (salida) {
-    salida.textContent = texto; // textContent evita inyección de HTML (XSS)
-  } else {
-    console.log(texto);
-  }
-}
+const mostrar = crearMostrar(salida);
 
 function ejecutar() {
   const lista = leerNumeros(document.getElementById('lista').value);
