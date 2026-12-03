@@ -42,9 +42,13 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   const primos = [];
   for (let n = 1; n <= 50; n++) { if (esPrimo(n)) primos.push(n); }
   console.log(primos.join(', '));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { esPrimo, mostrar, ejecutar };
 }

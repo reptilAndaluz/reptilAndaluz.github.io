@@ -38,7 +38,11 @@ if (typeof document !== 'undefined') {
     ejecutar();
   });
   ejecutar();
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   ejecutar();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { persona, mostrar, ejecutar };
 }

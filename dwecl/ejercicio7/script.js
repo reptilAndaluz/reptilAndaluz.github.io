@@ -33,7 +33,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(contarVocales('murciélago'));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { contarVocales, mostrar, ejecutar };
 }

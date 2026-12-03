@@ -35,7 +35,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(ordenar([10, 2, 33, 4, -1, 7]));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { leerNumeros, sonValidos, ordenar, mostrar, ejecutar };
 }

@@ -32,7 +32,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(sumar(Number('3'), Number('4')));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { sumar, mostrar, ejecutar };
 }

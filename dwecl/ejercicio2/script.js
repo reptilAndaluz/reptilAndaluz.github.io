@@ -34,9 +34,13 @@ if (typeof document !== 'undefined') {
     ejecutar();
   });
   ejecutar();
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   const datos = generarArray();
   console.table(datos);
   console.log(filtrarRango(datos, 20, 60));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { generarArray, filtrarRango, mostrar, ejecutar };
 }

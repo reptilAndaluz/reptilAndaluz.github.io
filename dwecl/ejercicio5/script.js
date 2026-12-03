@@ -28,7 +28,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   [7, 10].forEach((n) => console.log(n + ' es ' + (esPar(n) ? 'par' : 'impar')));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { esPar, mostrar, ejecutar };
 }

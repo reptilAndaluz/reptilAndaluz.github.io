@@ -24,7 +24,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(convertirCaso('Hola Mundo'));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { convertirCaso, mostrar, ejecutar };
 }

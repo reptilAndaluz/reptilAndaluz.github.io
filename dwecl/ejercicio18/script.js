@@ -31,7 +31,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(palabraMasLarga('Aprender JavaScript es divertidísimo'));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { palabraMasLarga, mostrar, ejecutar };
 }

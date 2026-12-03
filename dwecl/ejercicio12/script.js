@@ -34,7 +34,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(filtrarPares([1, 2, 3, 4, 5, 6, 7, 8]));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { leerNumeros, sonValidos, filtrarPares, mostrar, ejecutar };
 }

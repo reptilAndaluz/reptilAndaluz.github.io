@@ -35,7 +35,11 @@ if (typeof document !== 'undefined') {
     evento.preventDefault();
     ejecutar();
   });
-} else {
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
   // Modo Node.js: node script.js
   console.log(mayoresQue([3, 8, 15, 22, 5, 40], 10));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { leerNumeros, sonValidos, mayoresQue, mostrar, ejecutar };
 }
