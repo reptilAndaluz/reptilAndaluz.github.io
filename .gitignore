@@ -1,0 +1,11 @@
+# Dependencias de Node.js
+node_modules/
+dwecl/node_modules/
+
+# Paquetes comprimidos originales ya extraídos
+*.tgz
+*.tar.gz
+
+# Logs y caché local
+npm-debug.log*
+.DS_Store
