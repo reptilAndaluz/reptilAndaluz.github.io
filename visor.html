@@ -1027,19 +1027,24 @@
 
   function getLocalTreeFallback() {
     var files = [
+      { path: "README.md", size: 2000, type: "blob" },
       { path: "index.html", size: 18000, type: "blob" },
       { path: "visor.html", size: 56000, type: "blob" },
       { path: "assets/css/portfolio.css", size: 15000, type: "blob" },
       { path: "dwecl/index.html", size: 6000, type: "blob" },
       { path: "dwecl/guia-profesor.html", size: 16000, type: "blob" },
-      { path: "dwecl/package.json", size: 535, type: "blob" }
+      { path: "dwecl/package.json", size: 500, type: "blob" },
+      { path: "dwecl/.eslintrc.json", size: 220, type: "blob" },
+      { path: "dwecl/.prettierrc.json", size: 100, type: "blob" },
+      { path: "dwecl/shared/ejercicio.css", size: 2000, type: "blob" },
+      { path: "dwecl/shared/utils.js", size: 900, type: "blob" }
     ];
     for (var i = 1; i <= 21; i++) {
       var padded = i < 10 ? "0" + i : String(i);
-      files.push({ path: "dwecl/ejercicio" + i + "/index.html", size: 1000, type: "blob" });
-      files.push({ path: "dwecl/ejercicio" + i + "/script.js", size: 1500, type: "blob" });
-      files.push({ path: "dwecl/ejercicio" + i + "/style.css", size: 2000, type: "blob" });
-      files.push({ path: "dwecl/ejercicio" + i + "/ejercicio-" + padded + ".test.js", size: 400, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/index.html", size: 1000, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/script.js", size: 1200, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/style.css", size: 120, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/ejercicio-" + padded + ".test.js", size: 400, type: "blob" });
     }
     files.push({ path: "dwecl/kata_asincroniaJS/index.html", size: 4500, type: "blob" });
     files.push({ path: "dwecl/kata_asincroniaJS/style.css", size: 3000, type: "blob" });
@@ -1058,6 +1063,8 @@
   }
 
   const SUBPROJECT_PREFIXES = [
+    { name: "ejercicios", prefix: "dwecl/ejercicios" },
+    { name: "shared", prefix: "dwecl/shared" },
     { name: "kata_asincroniaJS", prefix: "dwecl/kata_asincroniaJS" },
     { name: "ejerciciosClase", prefix: "dwecl/ejerciciosClase" }
   ];
@@ -1365,6 +1372,19 @@
 
   /* ── EJECUCIÓN INTERACTIVA EN IFRAME ── */
 
+  function resolveRelativePath(baseDir, relPath) {
+    var cleanRel = (relPath || "").replace(/^\.\//, "");
+    var parts = baseDir ? baseDir.split("/").filter(Boolean) : [];
+    cleanRel.split("/").forEach(function(seg) {
+      if (seg === "..") {
+        parts.pop();
+      } else if (seg && seg !== ".") {
+        parts.push(seg);
+      }
+    });
+    return parts.join("/");
+  }
+
   async function launchExecution(htmlPath) {
     if (!htmlPath) {
       htmlPath = state.currentHtmlTarget;
@@ -1428,7 +1448,7 @@
       for (var ci = 0; ci < cssReplacements.length; ci++) {
         var cr = cssReplacements[ci];
         if (!cr.href.startsWith("http://") && !cr.href.startsWith("https://")) {
-          var targetCssPath = baseDir ? baseDir + "/" + cr.href.replace(/^\.\//, "") : cr.href.replace(/^\.\//, "");
+          var targetCssPath = resolveRelativePath(baseDir, cr.href);
           try {
             var cssRes = await fetch(rawBase + targetCssPath).catch(function() { return null; });
             if (!cssRes || !cssRes.ok) {
@@ -1453,7 +1473,7 @@
       for (var ji = 0; ji < jsReplacements.length; ji++) {
         var jr = jsReplacements[ji];
         if (!jr.src.startsWith("http://") && !jr.src.startsWith("https://")) {
-          var targetJsPath = baseDir ? baseDir + "/" + jr.src.replace(/^\.\//, "") : jr.src.replace(/^\.\//, "");
+          var targetJsPath = resolveRelativePath(baseDir, jr.src);
           try {
             var jsRes = await fetch(rawBase + targetJsPath).catch(function() { return null; });
             if (!jsRes || !jsRes.ok) {
