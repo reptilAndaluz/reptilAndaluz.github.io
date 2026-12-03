@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Adrián Burgos Tomé">
+  <meta name="description" content="Guía paso a paso para profesorado: desde descargar y descomprimir el archivo tar de tests Jest hasta adaptar los .test.js y script.js según la estructura de cada alumno.">
+  <title>Guía Docente · Implementación y Adaptación de Tests Jest | DWECL</title>
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('portfolio-theme') || 'system';
+        var resolved = saved;
+        if (saved === 'system') {
+          resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch(e) {}
+    })();
+  </script>
+  <style>
+    .guide-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.6rem;
+      margin-bottom: 1.4rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--anil-subtle);
+      color: var(--anil-light);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .step-text {
+      color: var(--text-secondary);
+      line-height: 1.65;
+      font-size: 0.94rem;
+      margin: 0.4rem 0 0.9rem 0;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.85rem 0 1rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: #0d1117;
+      overflow: hidden;
+    }
+
+    .code-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #9ca3af;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.72rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(99, 102, 241, 0.35);
+      color: #ffffff;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.95rem 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: #e6edf3;
+    }
+
+    .callout {
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--anil);
+      background: var(--anil-subtle);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin: 0.9rem 0;
+    }
+
+    .callout-warn {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .callout-ok {
+      border-left-color: var(--emerald);
+      background: var(--emerald-subtle);
+    }
+
+    .guide-table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    table.guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .guide-table th,
+    .guide-table td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .guide-table th {
+      background: var(--anil-subtle);
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .guide-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .guide-table code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .checklist-box {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--btn-bg);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.2rem;
+      accent-color: var(--emerald);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Barra de navegación superior -->
+  <header class="header-wrapper">
+    <nav class="header-nav" aria-label="Navegación Guía Docente">
+      <div class="header-nav-links">
+        <a class="nav-link" href="../index.html">← Portfolio</a>
+        <a class="nav-link" href="index.html">← DWECL</a>
+        <a class="nav-link active" href="#pasos">
+          <span class="nav-text-desktop">Pasos</span>
+          <span class="nav-text-mobile">Pasos</span>
+        </a>
+        <a class="nav-link" href="#adaptacion">
+          <span class="nav-text-desktop">Adaptación .test</span>
+          <span class="nav-text-mobile">.test</span>
+        </a>
+        <a class="nav-link nav-link-special" href="../visor.html" title="Abrir Visor de Código">
+          <span class="nav-text-desktop">Visor GitHub ↗</span>
+          <span class="nav-text-mobile">Visor ↗</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero-section" style="padding-bottom: 2.2rem;">
+      <div style="margin-bottom: 1.25rem;">
+        <span class="tech-tag" style="color: var(--anil-light); border-color: rgba(99,102,241,0.35); background: var(--anil-subtle);">
+          Guía de Implementación · Profesorado DWECL
+        </span>
+      </div>
+
+      <h1 class="hero-title" style="font-size: 2.35rem;">
+        Integración y Adaptación de <span class="gradient-name">Tests Jest (TDD)</span>
+      </h1>
+
+      <p class="hero-description" style="font-size: 1.08rem; max-width: 760px;">
+        Manual práctico para desplegar el paquete de pruebas <code class="inline-code">fundamentos-js.test.tgz</code> en el repositorio de cada alumno: desde la descarga y descompresión del archivo hasta la exportación CommonJS y la adaptación de cada <code class="inline-code">.test.js</code> según los nombres de archivo, firmas y retornos implementados.
+      </p>
+
+      <div class="guide-toc">
+        <a href="#paso-1" class="social-pill">1. Descarga e inspección</a>
+        <a href="#paso-2" class="social-pill">2. Descompresión segura</a>
+        <a href="#paso-3" class="social-pill">3. Jest y package.json</a>
+        <a href="#paso-4" class="social-pill">4. Mover los .test.js</a>
+        <a href="#paso-5" class="social-pill">5. Exportar scripts</a>
+        <a href="#adaptacion" class="social-pill">6. Adaptar cada .test</a>
+        <a href="#paso-7" class="social-pill">7. Verificación y checklist</a>
+      </div>
+    </section>
+
+    <!-- Requisitos -->
+    <section class="section" style="padding-top: 0.5rem; padding-bottom: 1rem;">
+      <div class="callout callout-ok">
+        <strong>Requisitos previos:</strong> Node.js 18+ y <code class="inline-code">npm</code> instalados (<code class="inline-code">node -v &amp;&amp; npm -v</code>), terminal Bash/Zsh y el paquete <code class="inline-code">fundamentos-js.test.tgz</code> descargado dentro de la carpeta del módulo (por ejemplo, <code class="inline-code">dwecl/</code>).
+      </div>
+    </section>
+
+    <!-- Pasos 1 a 5 -->
+    <section class="section" id="pasos" style="padding-top: 0.5rem;">
+      <div>
+        <h2 class="section-title-midu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Flujo de Instalación y Estructura
+        </h2>
+        <div class="accent-underline"></div>
+      </div>
+
+      <!-- Paso 1 -->
+      <article class="step-card" id="paso-1">
+        <div class="step-header">
+          <span class="step-badge">PASO 01</span>
+          <h3 class="step-title">Descargar y verificar el formato real del archivo</h3>
+        </div>
+        <p class="step-text">
+          Coloca el paquete descargado en la carpeta de la asignatura (<code class="inline-code">dwecl/fundamentos-js.test.tgz</code>) y comprueba su formato real y contenido antes de extraerlo.
+        </p>
+        <div class="callout callout-warn">
+          <strong>Importante sobre la extensión <code class="inline-code">.tgz</code>:</strong> algunos navegadores o plataformas descargan el paquete descomprimido en tránsito manteniendo la extensión <code class="inline-code">.tgz</code> aunque internamente sea un <code class="inline-code">POSIX tar archive</code> sin gzip. Si <code class="inline-code">tar -tzvf</code> falla con <em>"gzip: stdin: not in gzip format"</em>, omite la bandera <code class="inline-code">-z</code>.
+        </div>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>bash · Inspección sin extraer</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>cd dwecl
+file fundamentos-js.test.tgz
+
+# Si es POSIX tar archive (sin gzip):
+tar -tvf fundamentos-js.test.tgz
+
+# Si está comprimido con gzip:
+tar -tzvf fundamentos-js.test.tgz</code></pre>
+        </div>
+      </article>
+
+      <!-- Paso 2 -->
+      <article class="step-card" id="paso-2">
+        <div class="step-header">
+          <span class="step-badge">PASO 02</span>
+          <h3 class="step-title">Descomprimir en una subcarpeta aislada</h3>
+        </div>
+        <p class="step-text">
+          El paquete contiene archivos en su raíz (<code class="inline-code">package.json</code>, <code class="inline-code">README.md</code>, <code class="inline-code">GUIA-ALUMNOS.md</code>, <code class="inline-code">EJERCICIOS.md</code> y <code class="inline-code">tests/</code>). Para no ensuciar ni sobrescribir archivos existentes del alumno, extráelo primero dentro de <code class="inline-code">dwecl/fundamentos-js/</code>.
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>bash · Extracción limpia</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>mkdir -p dwecl/fundamentos-js
+tar -xvf dwecl/fundamentos-js.test.tgz -C dwecl/fundamentos-js
+ls -la dwecl/fundamentos-js/</code></pre>
+        </div>
+      </article>
+
+      <!-- Paso 3 -->
+      <article class="step-card" id="paso-3">
+        <div class="step-header">
+          <span class="step-badge">PASO 03</span>
+          <h3 class="step-title">Ubicar <code class="inline-code">package.json</code> e instalar Jest</h3>
+        </div>
+        <p class="step-text">
+          Mueve <code class="inline-code">package.json</code> a la carpeta padre que agrupa todos los ejercicios del alumno (<code class="inline-code">dwecl/</code>) para que una única instalación de Jest descubra recursivamente los 21 archivos <code class="inline-code">*.test.js</code>.
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>bash · Instalación y comprobación de descubrimiento</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>mv dwecl/fundamentos-js/package.json dwecl/
+cd dwecl
+npm install
+npx jest --listTests</code></pre>
+        </div>
+        <div class="callout">
+          <strong>Control de versiones (.gitignore):</strong> recuerda añadir <code class="inline-code">node_modules/</code> (y opcionalmente el <code class="inline-code">.tgz</code> original) al <code class="inline-code">.gitignore</code> del repositorio para evitar subir miles de archivos de dependencias a GitHub Pages.
+        </div>
+      </article>
+
+      <!-- Paso 4 -->
+      <article class="step-card" id="paso-4">
+        <div class="step-header">
+          <span class="step-badge">PASO 04</span>
+          <h3 class="step-title">Mover cada archivo <code class="inline-code">.test.js</code> a la carpeta del alumno</h3>
+        </div>
+        <p class="step-text">
+          Cada alumno organiza sus carpetas de distinta forma (<code class="inline-code">dwecl/ejercicio1/</code>, <code class="inline-code">EjerciciosRepaso/ejercicio01/</code> o todo en <code class="inline-code">js/</code>). En una estructura modular con carpetas <code class="inline-code">ejercicio1..ejercicio21</code> sin ceros a la izquierda, mueve cada test y elimina la carpeta vacía <code class="inline-code">tests/</code>:
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>bash · Traslado masivo de tests (ejercicio1 .. ejercicio21)</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>for i in $(seq 1 21); do
+  padded=$(printf "%02d" "$i")
+  mv "dwecl/fundamentos-js/tests/ejercicio-${padded}/ejercicio-${padded}.test.js" "dwecl/ejercicio${i}/"
+done
+rm -rf dwecl/fundamentos-js/tests</code></pre>
+        </div>
+        <p class="step-text" style="margin-bottom: 0;">
+          <em>Variante si el alumno usa ceros a la izquierda (<code class="inline-code">ejercicio-01/</code>):</em> sustituye <code class="inline-code">dwecl/ejercicio${i}/</code> por <code class="inline-code">dwecl/ejercicio-${padded}/</code>. Si el alumno mantiene todos los JS en una carpeta <code class="inline-code">js/</code>, deja <code class="inline-code">tests/</code> en su sitio original.
+        </p>
+      </article>
+
+      <!-- Paso 5 -->
+      <article class="step-card" id="paso-5">
+        <div class="step-header">
+          <span class="step-badge">PASO 05</span>
+          <h3 class="step-title">Hacer compatibles los <code class="inline-code">script.js</code> con Node/Jest sin romper el navegador</h3>
+        </div>
+        <p class="step-text">
+          Si el código del alumno fue creado originalmente para <code class="inline-code">&lt;script src="script.js"&gt;</code>, en Jest <code class="inline-code">require('./script.js')</code> devolverá un objeto vacío <code class="inline-code">{}</code> a menos que exporte sus funciones explícitamente mediante <code class="inline-code">module.exports</code>. Además, conviene proteger el bloque de ejecución automática por consola con <code class="inline-code">require.main === module</code> para que importar el módulo en un test no lance salida ni pida datos de <code class="inline-code">prompt()</code>.
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>javascript · Plantilla compatible Navegador + CLI Node + Jest</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>if (typeof document !== 'undefined') {
+  // Ejecución en navegador (DOM)
+  document.getElementById('formulario').addEventListener('submit', (evento) =&gt; {
+    evento.preventDefault();
+    ejecutar();
+  });
+} else if (typeof require === 'undefined' || typeof module === 'undefined' || require.main === module) {
+  // Ejecución directa desde terminal: node script.js
+  ejecutar();
+}
+
+// Exportación para Jest / CommonJS (ignorada de forma segura en navegador)
+if (typeof module !== 'undefined' &amp;&amp; module.exports) {
+  module.exports = { esPar, mostrar, ejecutar };
+}</code></pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sección 6: Adaptación de los .test según el caso -->
+    <section class="section" id="adaptacion" style="padding-top: 0.5rem;">
+      <div>
+        <h2 class="section-title-midu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          Paso 06 · Cómo Modificar cada <code class="inline-code">.test.js</code> según el Caso del Alumno
+        </h2>
+        <div class="accent-underline"></div>
+      </div>
+
+      <!-- Caso A -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-badge">CASO A</span>
+          <h3 class="step-title">Rutas de importación distintas (<code class="inline-code">require</code>)</h3>
+        </div>
+        <p class="step-text">
+          Los tests originales importan desde <code class="inline-code">../../js/ejercicio-NN.js</code>. Si moviste el test a la misma carpeta que el código del alumno (<code class="inline-code">script.js</code>, <code class="inline-code">index.js</code> o <code class="inline-code">app.js</code>), actualiza la primera línea de cada <code class="inline-code">.test.js</code>:
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>javascript · Cambio de ruta de importación</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>// Antes (estructura del paquete docente):
+const m = require('../../js/ejercicio-09.js');
+
+// Después (test junto a script.js dentro de ejercicio9/):
+const { invertir } = require('./script.js');</code></pre>
+        </div>
+      </article>
+
+      <!-- Caso B -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-badge">CASO B</span>
+          <h3 class="step-title">Nombres de funciones diferentes o versión única</h3>
+        </div>
+        <p class="step-text">
+          Es muy habitual que el alumno utilice sus propios nombres de función o implemente una sola variante en lugar de dos (por ejemplo, solo <code class="inline-code">.filter()</code> sin la versión alternativa con bucle). No cambies la implementación válida del alumno si cumple el enunciado; adapta el nombre invocado en el test.
+        </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Ejercicio</th>
+                <th>Nombre en plantilla docente</th>
+                <th>Ejemplo real en alumno</th>
+                <th>Ajuste recomendado en <code class="inline-code">.test.js</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>EJ-09</strong></td>
+                <td><code>invertirCadena</code> / <code>invertirCadenaCorta</code></td>
+                <td><code>invertir(cadena)</code></td>
+                <td>Unificar las pruebas llamando a <code>invertir(...)</code></td>
+              </tr>
+              <tr>
+                <td><strong>EJ-10</strong></td>
+                <td><code>encontrarMaximo</code> / <code>encontrarMaximoConBucle</code></td>
+                <td><code>mayor(lista)</code></td>
+                <td>Probar <code>mayor(...)</code> y validadores auxiliares si existen</td>
+              </tr>
+              <tr>
+                <td><strong>EJ-11</strong></td>
+                <td><code>generarNumeros</code> + <code>contarApariciones</code> (estado global)</td>
+                <td><code>generar(n, max)</code> y <code>frecuencias(lista)</code> (puro)</td>
+                <td>Pasar el array retornado por <code>generar</code> a <code>frecuencias</code> y verificar <code>Map.get()</code></td>
+              </tr>
+              <tr>
+                <td><strong>EJ-14</strong></td>
+                <td><code>invertir</code> + <code>esPalindromo</code></td>
+                <td><code>esPalindromo(texto)</code></td>
+                <td>Probar solo <code>esPalindromo</code> (incluyendo tildes y frases si las soporta)</td>
+              </tr>
+              <tr>
+                <td><strong>EJ-15</strong></td>
+                <td><code>esPrimo</code> + <code>primosHasta</code></td>
+                <td><code>esPrimo(num)</code> (bucle en <code>ejecutar</code>)</td>
+                <td>Probar <code>esPrimo</code> con casos límite (<code>-5, 1, 2, 9, 17</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>EJ-17</strong></td>
+                <td><code>ordenarAscendente</code> / <code>ordenarDescendente</code></td>
+                <td><code>ordenar(lista)</code></td>
+                <td>Comprobar orden ascendente numérico e inmutabilidad del array original</td>
+              </tr>
+              <tr>
+                <td><strong>EJ-19</strong></td>
+                <td><code>calcularPromedio</code> / <code>calcularPromedioConBucle</code></td>
+                <td><code>promedio(lista)</code></td>
+                <td>Adaptar llamadas a <code>promedio(...)</code></td>
+              </tr>
+              <tr>
+                <td><strong>EJ-20</strong></td>
+                <td><code>convertirCadena</code> / <code>alternarCadena</code></td>
+                <td><code>convertirCaso(cadena)</code></td>
+                <td>Ver Caso C (retorno en objeto)</td>
+              </tr>
+              <tr>
+                <td><strong>EJ-21</strong></td>
+                <td><code>filtrarMayores</code> / <code>filtrarMayoresConBucle</code></td>
+                <td><code>mayoresQue(lista, valor)</code></td>
+                <td>Adaptar a <code>mayoresQue</code> y verificar que no muta el original</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Caso C -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-badge">CASO C</span>
+          <h3 class="step-title">Distintos tipos de retorno o casos límite</h3>
+        </div>
+        <p class="step-text">
+          Cada alumno puede tomar decisiones válidas distintas ante entradas vacías o formatos de salida (objeto estructurado frente a texto plano, <code class="inline-code">NaN</code> frente a <code class="inline-code">0</code>, cadena vacía <code class="inline-code">''</code> frente a mensaje literal). Verifica en su <code class="inline-code">script.js</code> qué devuelve exactamente antes de ajustar el matcher de Jest:
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>javascript · Ejemplos de ajuste de aserciones (EJ-18, EJ-19, EJ-20)</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>// EJ-18 · Si ante espacios devuelve '' en vez de '(frase vacía)':
+expect(palabraMasLarga('   ')).toBe('');
+
+// EJ-19 · Si ante array vacío devuelve NaN explícitamente para evitar dividir por 0:
+expect(promedio([])).toBeNaN();
+
+// EJ-20 · Si devuelve un objeto estructurado en lugar de un string concatenado:
+expect(convertirCaso('Hola')).toEqual({
+  mayusculas: 'HOLA',
+  minusculas: 'hola'
+});</code></pre>
+        </div>
+      </article>
+
+      <!-- Caso D -->
+      <article class="step-card">
+        <div class="step-header">
+          <span class="step-badge">CASO D</span>
+          <h3 class="step-title">Ejercicios basados en <code class="inline-code">console.*</code>, DOM o <code class="inline-code">prompt()</code></h3>
+        </div>
+        <p class="step-text">
+          En ejercicios introductorios (como el <strong>EJ-01</strong> o <strong>EJ-03</strong>) donde el alumno agrupa la lógica dentro de <code class="inline-code">ejecutar()</code> sin funciones puras adicionales, usa <code class="inline-code">jest.spyOn</code> para interceptar las llamadas de consola, evitar ruido en terminal y restaurar el comportamiento original con <code class="inline-code">mockRestore()</code>.
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>javascript · Espías de consola en EJ-01 y EJ-03</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>const m = require('./script.js');
+
+describe('Ejercicio 01', () =&gt; {
+  test('ejecutar registra tipos en consola sin lanzar', () =&gt; {
+    const spyLog = jest.spyOn(console, 'log').mockImplementation(() =&gt; {});
+    const spyErr = jest.spyOn(console, 'error').mockImplementation(() =&gt; {});
+    const spyInfo = jest.spyOn(console, 'info').mockImplementation(() =&gt; {});
+    const spyDebug = jest.spyOn(console, 'debug').mockImplementation(() =&gt; {});
+
+    expect(() =&gt; m.ejecutar()).not.toThrow();
+    expect(spyLog).toHaveBeenCalled();
+    expect(spyErr).toHaveBeenCalled();
+    expect(spyInfo).toHaveBeenCalled();
+    expect(spyDebug).toHaveBeenCalled();
+
+    spyLog.mockRestore();
+    spyErr.mockRestore();
+    spyInfo.mockRestore();
+    spyDebug.mockRestore();
+  });
+});</code></pre>
+        </div>
+        <div class="callout">
+          <strong>Tip para ejercicios con <code class="inline-code">prompt()</code> o <code class="inline-code">document</code> (EJ-04, EJ-05, EJ-06):</strong> asegúrate de que la lógica matemática o lógica pura (<code class="inline-code">sumar(a, b)</code>, <code class="inline-code">esPar(n)</code>) esté separada de la lectura del DOM/prompt; así el test unitario puede probarla directamente en <code class="inline-code">testEnvironment: "node"</code> sin necesidad de emular todo el navegador.
+        </div>
+      </article>
+    </section>
+
+    <!-- Paso 7: Ejecución y Checklist -->
+    <section class="section" id="paso-7" style="padding-top: 0.5rem;">
+      <div>
+        <h2 class="section-title-midu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Paso 07 · Ejecución y Checklist de Corrección
+        </h2>
+        <div class="accent-underline"></div>
+      </div>
+
+      <article class="step-card">
+        <p class="step-text">
+          Ejecuta toda la batería desde la carpeta donde colocaste <code class="inline-code">package.json</code>, o filtra un ejercicio concreto mientras adaptas cada caso:
+        </p>
+        <div class="code-wrap">
+          <div class="code-toolbar"><span>bash · Comandos de verificación Jest</span><button type="button" class="copy-btn">Copiar</button></div>
+          <pre><code>cd dwecl
+
+# Ejecutar todas las suites con detalle por test
+npm test -- --verbose
+
+# Probar un único ejercicio mientras se adapta
+npx jest ejercicio11
+
+# Modo observador durante la revisión en clase
+npm run test:watch</code></pre>
+        </div>
+
+        <h4 style="margin: 1.2rem 0 0.5rem 0; color: var(--text-heading);">Checklist interactivo de implementación</h4>
+        <div class="checklist-box" id="teacher-checklist">
+          <label class="check-item"><input type="checkbox"><span>Comprobado formato del archivo con <code>file</code> y extraído en subcarpeta aislada.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Instalado Jest desde <code>package.json</code> y añadido <code>node_modules/</code> a <code>.gitignore</code>.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Movidos los 21 <code>.test.js</code> a sus carpetas de ejercicio correspondientes.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Añadido <code>module.exports</code> condicional y guarda <code>require.main === module</code> en cada <code>script.js</code>.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Adaptadas rutas <code>require</code>, nombres de funciones, retornos y espías <code>console.*</code> en cada <code>.test.js</code>.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Ejecutado <code>npm test -- --verbose</code> con 21/21 suites en verde y probado al menos un ejercicio en navegador.</span></label>
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-midu" role="contentinfo">
+      <div class="footer-copy">
+        <span>© 2026 <strong>Adrián Burgos Tomé</strong> (reptilAndaluz). Guía Docente DWECL.</span>
+      </div>
+      <ul class="footer-links-row">
+        <li><a href="../index.html">Portfolio</a></li>
+        <li><a href="index.html">Ejercicios DWECL</a></li>
+        <li><a href="../visor.html">Visor GitHub ↗</a></li>
+        <li><a href="#top" class="footer-back-to-top" title="Volver arriba"><span>Volver arriba</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></a></li>
+      </ul>
+    </footer>
+
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      document.querySelectorAll('.copy-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const wrap = btn.closest('.code-wrap');
+          const codeEl = wrap ? wrap.querySelector('pre code') : null;
+          if (!codeEl) return;
+          const text = codeEl.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+              btn.textContent = '¡Copiado!';
+              setTimeout(function() { btn.textContent = 'Copiar'; }, 1500);
+            }).catch(function() {});
+          }
+        });
+      });
+
+      document.querySelectorAll('#teacher-checklist input[type="checkbox"]').forEach(function(cb) {
+        cb.addEventListener('change', function() {
+          const label = cb.closest('.check-item');
+          if (label) {
+            label.classList.toggle('done', cb.checked);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
