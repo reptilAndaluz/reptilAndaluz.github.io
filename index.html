@@ -5,7 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Adrián Burgos Tomé">
   <meta name="description" content="Porfolio profesional de Adrián Burgos Tomé (reptilAndaluz), estudiante de Grado Superior en DAW y técnico en SMR.">
+  <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://reptilandaluz.github.io/">
+
+  <!-- Open Graph / Twitter Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Porfolio de Adrián Burgos (reptilAndaluz) · Desarrollador Web DAW">
+  <meta property="og:description" content="Estudiante de Grado Superior en DAW y técnico en SMR. Proyectos con JavaScript moderno, TypeScript, React, PHP y sistemas GNU/Linux.">
+  <meta property="og:url" content="https://reptilandaluz.github.io/">
+  <meta property="og:image" content="https://reptilandaluz.github.io/assets/img/adrian.jpg">
+  <meta property="og:image:alt" content="Fotografía de Adrián Burgos Tomé">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Porfolio de Adrián Burgos (reptilAndaluz) · Desarrollador Web DAW">
+  <meta name="twitter:description" content="Proyectos web, prácticas DWECL con tests Jest e infraestructura GNU/Linux.">
+  <meta name="twitter:image" content="https://reptilandaluz.github.io/assets/img/adrian.jpg">
+
   <title>Porfolio de Adrián Burgos (reptilAndaluz) - Desarrollador Web y Estudiante DAW</title>
+
+  <!-- Carga no bloqueante de fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Script anti-FOUC para resolver tema sin parpadeo visual -->
@@ -31,12 +54,13 @@
   <!-- Región aria-live para anuncios de estado accesibles a lectores de pantalla -->
   <div id="theme-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Floating Pill Navbar (estilo porfolio.dev) -->
-  <header class="header-wrapper" role="banner">
+  <!-- Floating Pill Navbar -->
+  <header class="header-wrapper">
     <nav class="header-nav" aria-label="Navegación principal">
       <div class="header-nav-links" id="header-nav-links">
         <a class="nav-link" href="#formacion">Formación</a>
         <a class="nav-link" href="#proyectos">Proyectos</a>
+        <a class="nav-link" href="#stack">Stack</a>
         <a class="nav-link" href="#sobre-mi">Sobre mí</a>
         <a class="nav-link nav-link-special" href="dwecl/index.html" title="Ver ejercicios de Entorno Cliente">
           <span class="nav-text-desktop">Ejercicios DWECL ↗</span>
@@ -47,7 +71,7 @@
 
       <!-- Selector accesible de tema: Claro / Oscuro / Sistema -->
       <div class="theme-dropdown-container">
-        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Seleccionar tema (actualmente: según el sistema)" aria-haspopup="true" aria-expanded="false" title="Cambiar tema">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Seleccionar tema (actualmente: según el sistema)" aria-haspopup="menu" aria-expanded="false" title="Cambiar tema">
           <span id="theme-active-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
           </span>
@@ -57,7 +81,7 @@
         </button>
 
         <div id="theme-dropdown-menu" class="theme-dropdown-menu hidden" role="menu" aria-label="Opciones de tema">
-          <button class="theme-option-btn" role="menuitem" data-theme-value="light" type="button">
+          <button class="theme-option-btn" role="menuitemradio" aria-checked="false" data-theme-value="light" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -71,13 +95,13 @@
             </svg>
             <span>Claro</span>
           </button>
-          <button class="theme-option-btn" role="menuitem" data-theme-value="dark" type="button">
+          <button class="theme-option-btn" role="menuitemradio" aria-checked="false" data-theme-value="dark" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
             <span>Oscuro</span>
           </button>
-          <button class="theme-option-btn" role="menuitem" data-theme-value="system" type="button">
+          <button class="theme-option-btn" role="menuitemradio" aria-checked="false" data-theme-value="system" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -91,24 +115,25 @@
   </header>
 
   <!-- Contenedor Principal (max-w-4xl centrado) -->
-  <main class="container" id="main-content" role="main" tabindex="-1">
+  <main class="container" id="main-content" tabindex="-1">
 
     <!-- Hero Section -->
     <section class="hero-section" id="inicio">
       <div class="hero-avatar-row">
-        <!-- Avatar -->
         <div class="avatar-wrapper">
-          <img class="avatar-img" src="assets/img/adrian.jpg" alt="Adrián Burgos Tomé" onerror="this.onerror=null; this.src='https://github.com/reptilAndaluz.png';">
+          <picture>
+            <source srcset="assets/img/adrian.webp" type="image/webp">
+            <img class="avatar-img" src="assets/img/adrian.jpg" alt="Adrián Burgos Tomé" width="620" height="620" decoding="async" onerror="this.onerror=null; this.src='https://github.com/reptilAndaluz.png';">
+          </picture>
         </div>
 
-        <!-- Badge de disponibilidad con borde animado cónico -->
         <a href="mailto:adrianburgostome762@gmail.com" class="status-badge-container">
           <span class="conic-border-wrapper">
             <span class="conic-animated-bg"></span>
-            <div class="conic-inner-content">
-              <span class="pulse-dot"></span>
+            <span class="conic-inner-content">
+              <span class="pulse-dot" aria-hidden="true"></span>
               Disponible para trabajar / Prácticas DAW
-            </div>
+            </span>
           </span>
         </a>
       </div>
@@ -121,10 +146,10 @@
         Estudiante de <strong>Grado Superior en DAW</strong> en el <strong>IES Zaidín Vergeles</strong> (Granada, España). Especializado en <strong>JavaScript moderno</strong>, desarrollo web y sistemas <strong>GNU/Linux</strong>.
       </p>
 
-      <!-- Botones / Redes sociales estilo porfolio.dev -->
+      <!-- Botones / Redes sociales -->
       <nav class="social-pills-row" aria-label="Redes sociales y contacto">
         <a href="mailto:adrianburgostome762@gmail.com" class="social-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5"></path>
             <path d="M3 6l9 6l9 -6"></path>
             <path d="M15 18h6"></path>
@@ -133,27 +158,35 @@
           Contáctame
         </a>
 
+        <button type="button" class="social-pill social-pill-copy" data-copy-email="adrianburgostome762@gmail.com" title="Copiar dirección de correo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="copy-email-label">Copiar correo</span>
+        </button>
+
         <a href="https://github.com/reptilAndaluz" target="_blank" rel="noopener noreferrer" class="social-pill">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
           GitHub
         </a>
 
         <a href="visor.html" class="social-pill social-pill-visor" title="Abrir Visor de Código GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
           Visor de Código
         </a>
 
-        <a href="dwecl/index.html" class="social-pill" title="Ver tareas de ejercicios de repaso">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <a href="dwecl/index.html" class="social-pill" title="Ver módulo y ejercicios de Entorno Cliente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
-          Ejercicios DWECL (21 + Katas)
+          Ejercicios DWECL
         </a>
       </nav>
     </section>
@@ -174,20 +207,20 @@
       <ol class="timeline-list">
         <!-- Hito 1: Grado Superior DAW (IES Zaidín Vergeles) -->
         <li class="timeline-item">
-          <span class="timeline-dot active"></span>
+          <span class="timeline-dot active" aria-hidden="true"></span>
           <div class="timeline-grid">
             <div>
               <h3 class="timeline-role">Desarrollo de Aplicaciones Web (DAW)</h3>
-              <h4 class="timeline-institution">IES Zaidín Vergeles · Granada</h4>
+              <p class="timeline-institution">IES Zaidín Vergeles · Granada</p>
               <time class="timeline-date">Septiembre 2025 - Actualidad</time>
             </div>
             <div>
               <p class="timeline-desc">
-                Grado Superior enfocado en el diseño, programación y despliegue de aplicaciones web. Especialización en desarrollo frontend (DWECL, JavaScript ES6+, manipulación del DOM y arquitecturas limpias), desarrollo backend (DWES, PHP y bases de datos relacionales) y entornos de despliegue.
+                Grado Superior enfocado en el diseño, programación y despliegue de aplicaciones web. Especialización en desarrollo frontend (DWECL, JavaScript ES6+, testing unitario con Jest, manipulación del DOM y arquitecturas limpias), desarrollo backend (DWES, PHP y bases de datos relacionales) y entornos de despliegue.
               </p>
               <a href="dwecl/index.html" class="timeline-link">
                 Ver prácticas de Entorno Cliente (DWECL)
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
           </div>
@@ -195,11 +228,11 @@
 
         <!-- Hito 2: Certificación Cisco CCNA 1 -->
         <li class="timeline-item">
-          <span class="timeline-dot"></span>
+          <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-grid">
             <div>
               <h3 class="timeline-role">CCNA 1: Introduction to Networks</h3>
-              <h4 class="timeline-institution">Cisco Networking Academy · IES Marqués de Comares</h4>
+              <p class="timeline-institution">Cisco Networking Academy · IES Marqués de Comares</p>
               <time class="timeline-date">2024 - 2025 · 2º curso de SMR</time>
             </div>
             <div>
@@ -212,11 +245,11 @@
 
         <!-- Hito 3: Grado Medio SMR (IES Marqués de Comares) -->
         <li class="timeline-item">
-          <span class="timeline-dot"></span>
+          <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-grid">
             <div>
               <h3 class="timeline-role">Sistemas Microinformáticos y Redes (SMR)</h3>
-              <h4 class="timeline-institution">IES Marqués de Comares · Lucena (Córdoba)</h4>
+              <p class="timeline-institution">IES Marqués de Comares · Lucena (Córdoba)</p>
               <time class="timeline-date">Septiembre 2023 - Junio 2025</time>
             </div>
             <div>
@@ -248,20 +281,18 @@
         <article class="project-card-midu">
           <div class="project-mockup-wrapper">
             <div class="project-mockup-box">
-              <div style="display: flex; gap: 0.35rem; margin-bottom: 1rem;">
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #10b981;"></span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #94a3b8; margin-left: auto;">visor.html</span>
+              <div class="mockup-topbar" aria-hidden="true">
+                <span class="mockup-dot mockup-dot--red"></span>
+                <span class="mockup-dot mockup-dot--amber"></span>
+                <span class="mockup-dot mockup-dot--green"></span>
+                <span class="mockup-label">visor.html</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #cbd5e1; line-height: 1.5;">
-                <span style="color: #f43f5e;">const</span> repo = <span style="color: #34d399;">"reptilAndaluz.github.io"</span>;<br>
-                <span style="color: #60a5fa;">async function</span> render() {<br>
-                &nbsp;&nbsp;<span style="color: #fbbf24;">await</span> githubApi.fetchTree();<br>
-                &nbsp;&nbsp;sandbox.runCode();<br>
-                }
-              </div>
-              <div style="margin-top: 1.25rem; font-size: 0.75rem; color: #34d399; font-weight: 600;">
+              <pre class="mockup-code"><code><span class="tok-kw">const</span> repo = <span class="tok-str">"reptilAndaluz.github.io"</span>;
+<span class="tok-fn">async function</span> render() {
+  <span class="tok-warn">await</span> githubApi.fetchTree();
+  sandbox.runCode();
+}</code></pre>
+              <div class="mockup-status tok-ok">
                 ● Sandbox Iframe + Consola de logs integrada
               </div>
             </div>
@@ -280,8 +311,12 @@
             </p>
             <footer class="project-actions">
               <a href="https://github.com/reptilAndaluz/reptilAndaluz.github.io" target="_blank" rel="noopener noreferrer" class="btn-project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                 Code
+              </a>
+              <a href="visor.html" class="btn-project btn-project-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Demo
               </a>
             </footer>
           </div>
@@ -291,20 +326,20 @@
         <article class="project-card-midu">
           <div class="project-mockup-wrapper">
             <div class="project-mockup-box">
-              <div style="display: flex; gap: 0.35rem; margin-bottom: 1rem;">
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #10b981;"></span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #94a3b8; margin-left: auto;">Hospital San Cecilio</span>
+              <div class="mockup-topbar" aria-hidden="true">
+                <span class="mockup-dot mockup-dot--red"></span>
+                <span class="mockup-dot mockup-dot--amber"></span>
+                <span class="mockup-dot mockup-dot--green"></span>
+                <span class="mockup-label">Hospital San Cecilio</span>
               </div>
-              <div style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h6M9 13h6M12 7v8"/></svg>
+              <div class="mockup-heading">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h6M9 13h6M12 7v8"/></svg>
                 Portal de Asociaciones Hospitalarias
               </div>
-              <p style="font-size: 0.82rem; color: #94a3b8; line-height: 1.5;">
+              <p class="mockup-desc">
                 Gestión de convenios, altas administrativas y directorio de entidades colaboradoras sin ánimo de lucro.
               </p>
-              <div style="margin-top: 1rem; font-size: 0.75rem; color: #818cf8; font-family: var(--font-mono);">
+              <div class="mockup-status tok-accent">
                 PHP + MariaDB + CRUD seguro
               </div>
             </div>
@@ -323,7 +358,7 @@
             </p>
             <footer class="project-actions">
               <a href="https://github.com/reptilAndaluz/Catologo_Asociaciones" target="_blank" rel="noopener noreferrer" class="btn-project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                 Code
               </a>
             </footer>
@@ -334,19 +369,17 @@
         <article class="project-card-midu">
           <div class="project-mockup-wrapper">
             <div class="project-mockup-box">
-              <div style="display: flex; gap: 0.35rem; margin-bottom: 1rem;">
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #10b981;"></span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #94a3b8; margin-left: auto;">Vagrantfile</span>
+              <div class="mockup-topbar" aria-hidden="true">
+                <span class="mockup-dot mockup-dot--red"></span>
+                <span class="mockup-dot mockup-dot--amber"></span>
+                <span class="mockup-dot mockup-dot--green"></span>
+                <span class="mockup-label">Vagrantfile</span>
               </div>
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #a5b4fc; line-height: 1.5;">
-                $ vagrant up<br>
-                [lamp] Provisioning Debian 12...<br>
-                [lamp] Installing Apache2 &amp; PHP 8.2...<br>
-                [lamp] Initializing MariaDB cluster...<br>
-                <span style="color: #34d399;">[OK] Entorno reproducible desplegado en 192.168.33.10</span>
-              </div>
+              <pre class="mockup-code"><code class="tok-accent">$ vagrant up
+[lamp] Provisioning Debian 12...
+[lamp] Installing Apache2 &amp; PHP 8.2...
+[lamp] Initializing MariaDB cluster...
+<span class="tok-ok">[OK] Entorno reproducible desplegado en 192.168.33.10</span></code></pre>
             </div>
           </div>
 
@@ -364,7 +397,7 @@
             </p>
             <footer class="project-actions">
               <a href="https://github.com/reptilAndaluz/lamp-vagrant" target="_blank" rel="noopener noreferrer" class="btn-project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                 Code
               </a>
             </footer>
@@ -375,21 +408,21 @@
         <article class="project-card-midu">
           <div class="project-mockup-wrapper">
             <div class="project-mockup-box">
-              <div style="display: flex; gap: 0.35rem; margin-bottom: 1rem;">
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></span>
-                <span style="width: 10px; height: 10px; border-radius: 50%; background: #10b981;"></span>
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #94a3b8; margin-left: auto;">D&amp;D RPG</span>
+              <div class="mockup-topbar" aria-hidden="true">
+                <span class="mockup-dot mockup-dot--red"></span>
+                <span class="mockup-dot mockup-dot--amber"></span>
+                <span class="mockup-dot mockup-dot--green"></span>
+                <span class="mockup-label">D&amp;D RPG</span>
               </div>
-              <div style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>
+              <div class="mockup-heading">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>
                 RoleplayWEB · Plataforma de Rol
               </div>
-              <p style="font-size: 0.82rem; color: #94a3b8; line-height: 1.5; margin-bottom: 0.75rem;">
-                Monorepo multiusuario: gestión de fichas (D&amp;D 5e y multissistema), campañas con roles DM/Jugadores y sesiones seguras en servidor.
+              <p class="mockup-desc">
+                Monorepo multiusuario: gestión de fichas (D&amp;D 5e y multisistema), campañas con roles DM/Jugadores y sesiones seguras en servidor.
               </p>
-              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: #a5b4fc; background: rgba(99, 102, 241, 0.08); padding: 0.45rem 0.65rem; border-radius: 6px; border: 1px solid rgba(99, 102, 241, 0.2); line-height: 1.4;">
-                <span style="color: #34d399;">Vercel</span> Serverless &bull; <span style="color: #60a5fa;">Hono</span> + <span style="color: #f59e0b;">Prisma</span> + <span style="color: #c084fc;">Neon Postgres</span>
+              <div class="mockup-stack-pill">
+                <span class="tok-ok">Vercel</span> Serverless &bull; <span class="tok-fn">Hono</span> + <span class="tok-warn">Prisma</span> + <span class="tok-purple">Neon Postgres</span>
               </div>
             </div>
           </div>
@@ -410,11 +443,11 @@
             </p>
             <footer class="project-actions">
               <a href="https://github.com/reptilAndaluz/RoleplayWEB" target="_blank" rel="noopener noreferrer" class="btn-project">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                 Code
               </a>
               <a href="https://rol.burgoslabs.es" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 Demo
               </a>
             </footer>
@@ -426,9 +459,9 @@
       <!-- Banner Especial: Enlace a los Ejercicios de Entorno Cliente (DWECL) -->
       <div class="dwecl-banner-card">
         <div class="dwecl-banner-content">
-          <h3>Módulo DWECL · 21 Ejercicios de Repaso y Katas</h3>
+          <h3>Módulo DWECL · Ejercicios, Katas y Tests Jest</h3>
           <p>
-            ¿Quieres ver las tareas prácticas de fundamentos de JavaScript y las katas de asincronía? Visita la página dedicada a Entorno Cliente para inspeccionar cada ejercicio en el visor o ejecutar las demos interactivas.
+            Explora los 21 ejercicios de fundamentos JS verificados con Jest y ESLint, las katas de asincronía, los ejercicios de clase y la guía docente de pruebas.
           </p>
         </div>
         <div class="dwecl-banner-actions">
@@ -436,10 +469,73 @@
             Explorar Ejercicios DWECL →
           </a>
           <a href="visor.html" class="btn-project">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
             Abrir Visor
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Sección Stack Tecnológico (#stack) -->
+    <section class="section" id="stack" aria-labelledby="heading-stack">
+      <div>
+        <h2 class="section-title-midu" id="heading-stack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          Stack tecnológico
+        </h2>
+        <div class="accent-underline" aria-hidden="true"></div>
+      </div>
+
+      <div class="stack-grid">
+        <article class="stack-card">
+          <h3 class="stack-card-title">Frontend</h3>
+          <p class="stack-card-desc">Interfaces accesibles, semánticas y reactivas.</p>
+          <ul class="tech-tags-list" style="margin: 0;">
+            <li class="tech-tag">JavaScript ES6+</li>
+            <li class="tech-tag">TypeScript</li>
+            <li class="tech-tag">React</li>
+            <li class="tech-tag">HTML5 / CSS3</li>
+          </ul>
+        </article>
+
+        <article class="stack-card">
+          <h3 class="stack-card-title">Backend &amp; Datos</h3>
+          <p class="stack-card-desc">APIs, validación tipada y bases relacionales.</p>
+          <ul class="tech-tags-list" style="margin: 0;">
+            <li class="tech-tag">Node.js</li>
+            <li class="tech-tag">Hono</li>
+            <li class="tech-tag">PHP</li>
+            <li class="tech-tag">PostgreSQL / MariaDB</li>
+            <li class="tech-tag">Prisma / Zod</li>
+          </ul>
+        </article>
+
+        <article class="stack-card">
+          <h3 class="stack-card-title">Testing &amp; Calidad</h3>
+          <p class="stack-card-desc">Verificación unitaria y código consistente.</p>
+          <ul class="tech-tags-list" style="margin: 0;">
+            <li class="tech-tag">Jest (TDD)</li>
+            <li class="tech-tag">ESLint</li>
+            <li class="tech-tag">Prettier</li>
+            <li class="tech-tag">Git / GitHub</li>
+          </ul>
+        </article>
+
+        <article class="stack-card">
+          <h3 class="stack-card-title">Sistemas &amp; DevOps</h3>
+          <p class="stack-card-desc">Automatización, redes y despliegue web.</p>
+          <ul class="tech-tags-list" style="margin: 0;">
+            <li class="tech-tag">GNU/Linux</li>
+            <li class="tech-tag">Bash</li>
+            <li class="tech-tag">Vagrant</li>
+            <li class="tech-tag">Apache / Vercel</li>
+            <li class="tech-tag">Cisco CCNA 1</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -470,13 +566,16 @@
         </div>
 
         <div class="about-photo-wrapper">
-          <img class="about-photo-img" src="assets/img/adrian.jpg" alt="Adrián Burgos Tomé" onerror="this.onerror=null; this.src='https://github.com/reptilAndaluz.png';">
+          <picture>
+            <source srcset="assets/img/adrian.webp" type="image/webp">
+            <img class="about-photo-img" src="assets/img/adrian.jpg" alt="Adrián Burgos Tomé" width="620" height="620" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://github.com/reptilAndaluz.png';">
+          </picture>
         </div>
       </article>
     </section>
 
-    <!-- Footer estilo porfolio.dev -->
-    <footer class="footer-midu" role="contentinfo">
+    <!-- Footer -->
+    <footer class="footer-midu">
       <div class="footer-copy">
         <span>© 2026 <strong>Adrián Burgos Tomé</strong> (reptilAndaluz) · Porfolio DAW</span>
       </div>
@@ -484,6 +583,7 @@
       <ul class="footer-links-row">
         <li><a href="#formacion">Formación</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#stack">Stack</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="dwecl/index.html">Ejercicios DWECL</a></li>
         <li><a href="mailto:adrianburgostome762@gmail.com">Contacto</a></li>
@@ -493,146 +593,6 @@
 
   </main>
 
-  <!-- Controlador interactivo accesible de cambio de tema (Claro / Oscuro / Sistema) -->
-  <script>
-    (function() {
-      const THEME_KEY = 'portfolio-theme';
-      const toggleBtn = document.getElementById('theme-toggle-btn');
-      const menu = document.getElementById('theme-dropdown-menu');
-      const activeIcon = document.getElementById('theme-active-icon');
-      const liveStatus = document.getElementById('theme-status');
-      const optionBtns = document.querySelectorAll('.theme-option-btn');
-
-      const icons = {
-        light: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
-        dark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
-        system: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>'
-      };
-
-      function getSystemPreference() {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-
-      function applyTheme(setting, announce) {
-        const resolved = setting === 'system' ? getSystemPreference() : setting;
-        document.documentElement.setAttribute('data-theme', resolved);
-        document.documentElement.setAttribute('data-theme-setting', setting);
-        localStorage.setItem(THEME_KEY, setting);
-
-        if (activeIcon) {
-          activeIcon.innerHTML = icons[setting] || icons.system;
-        }
-
-        if (toggleBtn) {
-          const labelMap = { light: 'claro', dark: 'oscuro', system: 'según el sistema' };
-          toggleBtn.setAttribute('aria-label', 'Seleccionar tema (actualmente: ' + (labelMap[setting] || setting) + ')');
-        }
-
-        optionBtns.forEach(function(btn) {
-          const isSelected = btn.getAttribute('data-theme-value') === setting;
-          btn.classList.toggle('active', isSelected);
-          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-        });
-
-        if (announce && liveStatus) {
-          const msgMap = {
-            light: 'Tema cambiado a modo claro.',
-            dark: 'Tema cambiado a modo oscuro.',
-            system: 'Tema configurado según el sistema (' + (resolved === 'dark' ? 'oscuro' : 'claro') + ').'
-          };
-          liveStatus.textContent = msgMap[setting] || 'Tema actualizado.';
-        }
-      }
-
-      // Inicialización con tema guardado o sistema
-      var initialSetting = localStorage.getItem(THEME_KEY) || 'system';
-      applyTheme(initialSetting, false);
-
-      // Detección reactiva de cambios en el tema del SO si se eligió 'system'
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
-        if ((localStorage.getItem(THEME_KEY) || 'system') === 'system') {
-          applyTheme('system', true);
-        }
-      });
-
-      function setMenuOpen(open) {
-        if (open) {
-          menu.classList.remove('hidden');
-          toggleBtn.setAttribute('aria-expanded', 'true');
-        } else {
-          menu.classList.add('hidden');
-          toggleBtn.setAttribute('aria-expanded', 'false');
-        }
-      }
-
-      if (toggleBtn && menu) {
-        toggleBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          var isOpen = !menu.classList.contains('hidden');
-          setMenuOpen(!isOpen);
-        });
-
-        optionBtns.forEach(function(btn) {
-          btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var val = btn.getAttribute('data-theme-value');
-            applyTheme(val, true);
-            setMenuOpen(false);
-            toggleBtn.focus();
-          });
-        });
-
-        document.addEventListener('click', function(e) {
-          if (!menu.contains(e.target) && !toggleBtn.contains(e.target)) {
-            setMenuOpen(false);
-          }
-        });
-
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
-            setMenuOpen(false);
-            toggleBtn.focus();
-          }
-        });
-      }
-
-      // Scroll spy para resaltar la sección activa en el nav
-      (function() {
-        var navLinks = document.querySelectorAll('.header-nav a.nav-link[href^="#"]');
-        if (!navLinks.length || !('IntersectionObserver' in window)) return;
-
-        var sections = [];
-        navLinks.forEach(function(link) {
-          var targetId = link.getAttribute('href').slice(1);
-          var el = document.getElementById(targetId);
-          if (el) sections.push(el);
-        });
-
-        if (!sections.length) return;
-
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              var id = entry.target.id;
-              navLinks.forEach(function(link) {
-                var isCurrent = link.getAttribute('href') === '#' + id;
-                link.classList.toggle('active', isCurrent);
-                if (isCurrent && link.parentElement && link.parentElement.classList.contains('header-nav-links')) {
-                  link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-                }
-              });
-            }
-          });
-        }, {
-          rootMargin: '-20% 0px -55% 0px',
-          threshold: 0
-        });
-
-        sections.forEach(function(sec) {
-          observer.observe(sec);
-        });
-      })();
-    })();
-  </script>
+  <script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
