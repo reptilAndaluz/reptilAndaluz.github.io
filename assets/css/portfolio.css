@@ -253,6 +253,22 @@
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
 }
 
+[data-theme="light"] .cert-card {
+  background: #ffffff;
+  border-color: #e5e7eb;
+}
+
+[data-theme="light"] .cert-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .cert-badge {
+  color: #d97706;
+  background: rgba(251, 191, 36, 0.15);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
 [data-theme="light"] .theme-toggle-btn:hover {
   color: #d97706;
   background: rgba(251, 191, 36, 0.12);
@@ -1011,6 +1027,85 @@ img {
   color: var(--text-muted);
   line-height: 1.45;
   margin-bottom: 0.85rem;
+}
+
+/* Rejilla de Certificaciones */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.cert-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.cert-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--anil-light);
+  background: var(--anil-subtle);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.cert-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.cert-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.35;
+  margin-bottom: 0.4rem;
+}
+
+.cert-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.cert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cert-section-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .project-details-box {
