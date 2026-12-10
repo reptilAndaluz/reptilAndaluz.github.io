@@ -1093,8 +1093,13 @@ img {
   line-height: 1.5;
 }
 
+.cert-tags {
+  margin: 0.85rem 0 0 0;
+}
+
 .cert-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
