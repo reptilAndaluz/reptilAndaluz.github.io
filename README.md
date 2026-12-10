@@ -1,51 +1,47 @@
-# Portfolio DWECL · Adrián Burgos Tomé (`reptilAndaluz`)
+# Adrián Burgos Tomé - Portfolio & DWECL
 
-Portfolio personal y colección interactiva de prácticas del módulo **Desarrollo Web en Entorno Cliente (DWECL)**, preparado para su publicación directa en GitHub Pages y con suite automatizada de pruebas unitarias y linter.
+Personal developer portfolio and interactive Client-Side Web Development (DWECL) exercise collection published on GitHub Pages, featuring a browser code viewer and an automated Jest test suite.
 
-## Estructura del proyecto
+[![GitHub Stars](https://img.shields.io/github/stars/reptilAndaluz/reptilAndaluz.github.io?style=for-the-badge&logo=github&label=Stars)](https://github.com/reptilAndaluz/reptilAndaluz.github.io/stargazers) [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![Jest](https://img.shields.io/badge/Jest-30.x-C21325?style=for-the-badge&logo=jest&logoColor=white)](https://jestjs.io/) [![ESLint](https://img.shields.io/badge/ESLint-8.x-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)](https://eslint.org/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://reptilandaluz.github.io/)
 
-```text
-.
-├── index.html                  # Portfolio principal
-├── visor.html                  # Visor de código fuente + ejecución interactiva en iframe
-├── favicon.svg
-├── assets/
-│   ├── css/portfolio.css       # Sistema de diseño global (modo claro/oscuro)
-│   └── img/adrian.jpg
-└── dwecl/
-    ├── index.html              # Portal curricular y catálogo de ejercicios, katas y clase
-    ├── guia-profesor.html      # Guía HTML para implementación y adaptación de tests Jest
-    ├── package.json            # Scripts npm (test, lint, format) y dependencias Jest/ESLint
-    ├── .eslintrc.json          # Configuración ESLint (Browser + Node + Jest)
-    ├── .prettierrc.json        # Reglas de formateo Prettier
-    ├── shared/
-    │   ├── ejercicio.css       # Hoja de estilos base compartida por los 21 ejercicios
-    │   └── utils.js            # Utilidades compartidas (crearMostrar, leerNumeros, sonValidos)
-    ├── ejercicios/
-    │   ├── ejercicio-01/       # index.html, style.css (--hue), script.js, ejercicio-01.test.js
-    │   └── ... /ejercicio-21/
-    ├── ejerciciosClase/        # Prácticas de clase (decorador.js + runner interactivo)
-    └── kata_asincroniaJS/      # Katas de JavaScript (codekata1..7,9.js + runner)
-```
+## Features
 
-## Desarrollo, Tests y Calidad de Código
+- Responsive developer portfolio ([`index.html`](index.html)) with dark/light theme persistence, academic timeline, OpenWebinars certificates, and featured project cards.
+- Interactive DWECL curriculum portal ([`dwecl/index.html`](dwecl/index.html)) grouping 21 standalone JavaScript exercises, class practices (`decorador.js`), and async katas.
+- Client-side GitHub repository viewer ([`visor.html`](visor.html)) with syntax highlighting and live iframe sandbox execution.
+- Automated testing and code quality suite in `dwecl/` powered by Jest (21 co-located `.test.js` suites), ESLint, Prettier, and an HTML guide for instructors ([`dwecl/guia-profesor.html`](dwecl/guia-profesor.html)).
 
-Todos los ejercicios funcionan de forma independiente tanto en el navegador como en Node.js (`node script.js`) y cuentan con tests unitarios co-ubicados en Jest.
+## Installation
 
-```bash
-cd dwecl
-npm install          # Instalar dependencias de desarrollo (Jest, ESLint, Prettier)
-npm test             # Ejecutar las 21 suites de test (45 tests)
-npm run lint         # Verificar reglas ESLint en todo dwecl/
-npm run format       # Formatear código según .prettierrc.json
-```
+### Method 1: Local Static Preview (Recommended)
 
-## Previsualización local
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/reptilAndaluz/reptilAndaluz.github.io.git
+   cd reptilAndaluz.github.io
+   ```
+2. Serve the repository root with any static HTTP server:
+   ```bash
+   python3 -m http.server 8080
+   ```
+3. Open `http://localhost:8080/index.html` or `http://localhost:8080/dwecl/index.html` in your browser.
 
-Puedes servir la raíz del repositorio con cualquier servidor estático:
+### Method 2: DWECL Test & Lint Toolchain
 
-```bash
-python3 -m http.server 8080
-```
+1. Navigate to the `dwecl/` workspace and install dev dependencies:
+   ```bash
+   cd dwecl
+   npm install
+   ```
+2. Run the Jest test suite, linter, or formatter:
+   ```bash
+   npm test
+   npm run lint
+   npm run format
+   ```
 
-Y abrir `http://localhost:8080/index.html` o `http://localhost:8080/dwecl/index.html`.
+## Requirements
+
+- **Web Browser**: Modern browser supporting ES6+ modules, CSS custom properties, and `localStorage`.
+- **Static HTTP Server**: Python 3 (`http.server`) or equivalent for local preview.
+- **Node.js & npm**: Required only to run Jest, ESLint, and Prettier inside [`dwecl/package.json`](dwecl/package.json).
