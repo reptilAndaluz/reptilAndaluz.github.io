@@ -141,6 +141,14 @@
           </div>
         </div>
       </div>
+
+      <div id="exercises-empty-t2" class="exercise-empty-state is-hidden" role="status" aria-live="polite">
+        <div class="exercise-empty-badge">2.º Trimestre · Próximamente</div>
+        <h3>Próximos ejercicios del 2.º Trimestre</h3>
+        <p>
+          Aquí se irán añadiendo las nuevas prácticas del segundo trimestre de DWECL (DOM avanzado, eventos, formularios, almacenamiento web y consumo de APIs asíncronas).
+        </p>
+      </div>
     </section>
 
     <!-- Sección Catálogo de los 21 Ejercicios de Repaso -->
@@ -156,9 +164,27 @@
         <div class="accent-underline"></div>
       </div>
 
+      <div class="exercise-filters-bar" role="group" aria-label="Filtrar ejercicios por bloque">
+        <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">
+          Todos <span class="filter-count" data-filter-count="all">30</span>
+        </button>
+        <button type="button" class="filter-pill" data-filter="t1" aria-pressed="false">
+          1.º Trimestre <span class="filter-count" data-filter-count="t1">21</span>
+        </button>
+        <button type="button" class="filter-pill" data-filter="katas" aria-pressed="false">
+          Katas JS <span class="filter-count" data-filter-count="katas">8</span>
+        </button>
+        <button type="button" class="filter-pill" data-filter="clase" aria-pressed="false">
+          Clase <span class="filter-count" data-filter-count="clase">1</span>
+        </button>
+        <button type="button" class="filter-pill" data-filter="t2" aria-pressed="false">
+          2.º Trimestre <span class="filter-count" data-filter-count="t2">Próx.</span>
+        </button>
+      </div>
+
       <div class="exercises-grid">
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-01</span><span class="exercise-cat">Consola</span></div>
             <h3 class="exercise-title">Variables y tipos de datos</h3>
@@ -170,7 +196,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-02</span><span class="exercise-cat">Arrays</span></div>
             <h3 class="exercise-title">Array aleatorio y filtrado</h3>
@@ -182,7 +208,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-03</span><span class="exercise-cat">Objetos</span></div>
             <h3 class="exercise-title">Objeto persona complejo</h3>
@@ -194,7 +220,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-04</span><span class="exercise-cat">Entrada</span></div>
             <h3 class="exercise-title">Suma con prompt()</h3>
@@ -206,7 +232,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-05</span><span class="exercise-cat">Condicional</span></div>
             <h3 class="exercise-title">Par o impar con prompt()</h3>
@@ -218,7 +244,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-06</span><span class="exercise-cat">DOM</span></div>
             <h3 class="exercise-title">Par o impar desde input HTML</h3>
@@ -230,7 +256,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-07</span><span class="exercise-cat">Cadenas</span></div>
             <h3 class="exercise-title">Contar vocales en palabra</h3>
@@ -242,7 +268,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-08</span><span class="exercise-cat">Math</span></div>
             <h3 class="exercise-title">Aleatorio en intervalo</h3>
@@ -254,7 +280,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-09</span><span class="exercise-cat">Cadenas</span></div>
             <h3 class="exercise-title">Revertir cadena de texto</h3>
@@ -266,7 +292,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-10</span><span class="exercise-cat">Arrays</span></div>
             <h3 class="exercise-title">Número más grande</h3>
@@ -278,7 +304,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-11</span><span class="exercise-cat">Set</span></div>
             <h3 class="exercise-title">Valores únicos con Set</h3>
@@ -290,7 +316,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-12</span><span class="exercise-cat">Filter</span></div>
             <h3 class="exercise-title">Filtrar números pares</h3>
@@ -302,7 +328,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-13</span><span class="exercise-cat">Cadenas</span></div>
             <h3 class="exercise-title">Contar palabras en frase</h3>
@@ -314,7 +340,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-14</span><span class="exercise-cat">Algoritmo</span></div>
             <h3 class="exercise-title">Comprobador Palíndromo</h3>
@@ -326,7 +352,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-15</span><span class="exercise-cat">Math</span></div>
             <h3 class="exercise-title">Primos en un rango</h3>
@@ -338,7 +364,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-16</span><span class="exercise-cat">Fórmula</span></div>
             <h3 class="exercise-title">Celsius a Fahrenheit</h3>
@@ -350,7 +376,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-17</span><span class="exercise-cat">Sort</span></div>
             <h3 class="exercise-title">Ordenar array numérico</h3>
@@ -362,7 +388,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-18</span><span class="exercise-cat">Reduce</span></div>
             <h3 class="exercise-title">Palabra más larga</h3>
@@ -374,7 +400,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-19</span><span class="exercise-cat">Reduce</span></div>
             <h3 class="exercise-title">Promedio de un array</h3>
@@ -386,7 +412,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-20</span><span class="exercise-cat">Cadenas</span></div>
             <h3 class="exercise-title">Mayúsculas y minúsculas</h3>
@@ -398,7 +424,7 @@
           </div>
         </div>
 
-        <div class="exercise-card">
+        <div class="exercise-card" data-category="t1">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num">EJ-21</span><span class="exercise-cat">Filter</span></div>
             <h3 class="exercise-title">Filtrar mayores que X</h3>
@@ -411,7 +437,7 @@
         </div>
 
         <!-- Katas de Asincronía JS -->
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-01</span><span class="exercise-cat">Date</span></div>
             <h3 class="exercise-title">Kata 1: Objeto Date y Tiempos</h3>
@@ -423,7 +449,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-02</span><span class="exercise-cat">Cadenas</span></div>
             <h3 class="exercise-title">Kata 2: Cadenas y Conexión</h3>
@@ -435,7 +461,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-03</span><span class="exercise-cat">Arrays</span></div>
             <h3 class="exercise-title">Kata 3: Arrays y Operador in</h3>
@@ -447,7 +473,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-04</span><span class="exercise-cat">Set</span></div>
             <h3 class="exercise-title">Kata 4: Conjuntos Set y for...of</h3>
@@ -459,7 +485,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-05</span><span class="exercise-cat">Generadores</span></div>
             <h3 class="exercise-title">Kata 5: Generadores (function*)</h3>
@@ -471,7 +497,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-06</span><span class="exercise-cat">RegExp</span></div>
             <h3 class="exercise-title">Kata 6: Expresiones Regulares y Grupos</h3>
@@ -483,7 +509,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-07</span><span class="exercise-cat">Clases</span></div>
             <h3 class="exercise-title">Kata 7: Clases Extractor y Product</h3>
@@ -495,7 +521,7 @@
           </div>
         </div>
 
-        <div class="exercise-card" style="border-top: 4px solid #0284c7;">
+        <div class="exercise-card" data-category="katas" style="border-top: 4px solid #0284c7;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#0284c7; color:#fff;">KATA-09</span><span class="exercise-cat">AJAX / XHR</span></div>
             <h3 class="exercise-title">Kata 9: Petición XMLHttpRequest</h3>
@@ -508,7 +534,7 @@
         </div>
 
         <!-- Ejercicios de Clase -->
-        <div class="exercise-card" style="border-top: 4px solid #7c3aed;">
+        <div class="exercise-card" data-category="clase" style="border-top: 4px solid #7c3aed;">
           <div class="exercise-top">
             <div class="exercise-meta"><span class="exercise-num" style="background:#7c3aed; color:#fff;">CLASE-01</span><span class="exercise-cat">Decoradores</span></div>
             <h3 class="exercise-title">Decorador Medidor de Tiempo</h3>
@@ -520,6 +546,14 @@
           </div>
         </div>
 
+      </div>
+
+      <div id="exercises-empty-t2" class="exercise-empty-state is-hidden" role="status" aria-live="polite">
+        <div class="exercise-empty-badge">2.º Trimestre · Próximamente</div>
+        <h3>Próximos ejercicios del 2.º Trimestre</h3>
+        <p>
+          Aquí se irán añadiendo las nuevas prácticas del segundo trimestre de DWECL (DOM avanzado, eventos, formularios, almacenamiento web y consumo de APIs asíncronas).
+        </p>
       </div>
     </section>
 

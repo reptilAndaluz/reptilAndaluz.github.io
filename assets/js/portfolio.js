@@ -207,4 +207,88 @@
       observer.observe(sec);
     });
   })();
+
+  // Filtro por bloque para el listado de ejercicios DWECL (dwecl/index.html)
+  (function initExerciseFilters() {
+    var filterButtons = Array.from(document.querySelectorAll('.exercise-filters-bar .filter-pill'));
+    var cards = Array.from(document.querySelectorAll('#ejercicios-dwecl .exercise-card'));
+    var emptyT2 = document.getElementById('exercises-empty-t2');
+    if (!filterButtons.length || !cards.length) return;
+
+    var counts = { all: cards.length, t1: 0, katas: 0, clase: 0, t2: 0 };
+    cards.forEach(function (card) {
+      var cat = card.getAttribute('data-category');
+      if (cat && Object.prototype.hasOwnProperty.call(counts, cat)) {
+        counts[cat] += 1;
+      }
+    });
+
+    Object.keys(counts).forEach(function (key) {
+      var badge = document.querySelector('[data-filter-count="' + key + '"]');
+      if (!badge) return;
+      if (key === 't2' && counts.t2 === 0) {
+        badge.textContent = 'Próx.';
+      } else {
+        badge.textContent = String(counts[key]);
+      }
+    });
+
+    function applyFilter(filterKey, announce) {
+      var validKeys = ['all', 't1', 'katas', 'clase', 't2'];
+      var selected = validKeys.indexOf(filterKey) !== -1 ? filterKey : 'all';
+      var visibleCount = 0;
+
+      cards.forEach(function (card) {
+        var matches = selected === 'all' || card.getAttribute('data-category') === selected;
+        card.classList.toggle('is-hidden', !matches);
+        if (matches) visibleCount += 1;
+      });
+
+      if (emptyT2) {
+        emptyT2.classList.toggle('is-hidden', !(selected === 't2' && visibleCount === 0));
+      }
+
+      filterButtons.forEach(function (btn) {
+        var isActive = btn.getAttribute('data-filter') === selected;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      try {
+        var url = new URL(window.location);
+        if (selected === 'all') {
+          url.searchParams.delete('filtro');
+        } else {
+          url.searchParams.set('filtro', selected);
+        }
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+
+      if (announce) {
+        var labelMap = {
+          all: 'todos los ejercicios',
+          t1: 'los ejercicios del primer trimestre',
+          katas: 'las katas de JavaScript',
+          clase: 'las prácticas de clase',
+          t2: 'los próximos ejercicios del segundo trimestre',
+        };
+        announceStatus(
+          'Mostrando ' + visibleCount + ' elementos en ' + (labelMap[selected] || selected) + '.'
+        );
+      }
+    }
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-filter'), true);
+      });
+    });
+
+    var initialFilter = 'all';
+    try {
+      var param = new URLSearchParams(window.location.search).get('filtro');
+      if (param) initialFilter = param;
+    } catch (e) {}
+    applyFilter(initialFilter, false);
+  })();
 })();
