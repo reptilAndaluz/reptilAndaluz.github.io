@@ -215,7 +215,7 @@
     var emptyT2 = document.getElementById('exercises-empty-t2');
     if (!filterButtons.length || !cards.length) return;
 
-    var counts = { all: cards.length, t1: 0, katas: 0, clase: 0, t2: 0 };
+    var counts = { all: cards.length, t1: 0, katas: 0, t2: 0 };
     cards.forEach(function (card) {
       var cat = card.getAttribute('data-category');
       if (cat && Object.prototype.hasOwnProperty.call(counts, cat)) {
@@ -234,7 +234,7 @@
     });
 
     function applyFilter(filterKey, announce) {
-      var validKeys = ['all', 't1', 'katas', 'clase', 't2'];
+      var validKeys = ['all', 't1', 'katas', 't2'];
       var selected = validKeys.indexOf(filterKey) !== -1 ? filterKey : 'all';
       var visibleCount = 0;
 
@@ -269,7 +269,6 @@
           all: 'todos los ejercicios',
           t1: 'los ejercicios del primer trimestre',
           katas: 'las katas de JavaScript',
-          clase: 'las prácticas de clase',
           t2: 'los próximos ejercicios del segundo trimestre',
         };
         announceStatus(

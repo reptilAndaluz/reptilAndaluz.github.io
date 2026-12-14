@@ -1061,17 +1061,13 @@
     files.push({ path: "dwecl/kata_asincroniaJS/codekata6.js", size: 400, type: "blob" });
     files.push({ path: "dwecl/kata_asincroniaJS/codekata7.js", size: 1100, type: "blob" });
     files.push({ path: "dwecl/kata_asincroniaJS/codekata9.js", size: 1050, type: "blob" });
-    files.push({ path: "dwecl/decoradores/index.html", size: 4200, type: "blob" });
-    files.push({ path: "dwecl/decoradores/style.css", size: 3600, type: "blob" });
-    files.push({ path: "dwecl/decoradores/decorador.js", size: 844, type: "blob" });
     return files;
   }
 
   const SUBPROJECT_PREFIXES = [
     { name: "ejercicios", prefix: "dwecl/ejercicios" },
     { name: "shared", prefix: "dwecl/shared" },
-    { name: "kata_asincroniaJS", prefix: "dwecl/kata_asincroniaJS" },
-    { name: "decoradores", prefix: "dwecl/decoradores" }
+    { name: "kata_asincroniaJS", prefix: "dwecl/kata_asincroniaJS" }
   ];
 
   function findSubprojectForPath(filePath) {
@@ -1301,14 +1297,6 @@
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, kataIndex);
       state.currentHtmlTarget = kataIndex;
-    } else if (filePath.startsWith("dwecl/decoradores")) {
-      var claseAnchor = filePath.endsWith("decorador.js") ? "#decorador" : "";
-      var claseIndex = "dwecl/decoradores/index.html" + claseAnchor;
-      dom.btnLaunchPreview.classList.remove("hidden");
-      dom.btnLaunchPreview.textContent = "Ver Ejecución";
-      dom.btnOpenExternal.classList.remove("hidden");
-      dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, claseIndex);
-      state.currentHtmlTarget = claseIndex;
     } else if (isTypeScriptFile(filePath)) {
       dom.btnLaunchPreview.classList.remove("hidden");
       dom.btnLaunchPreview.textContent = "Ejecutar TS";
