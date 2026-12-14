@@ -7,9 +7,9 @@ Personal developer portfolio and interactive Client-Side Web Development (DWECL)
 ## Features
 
 - Responsive developer portfolio ([`index.html`](index.html)) with dark/light theme persistence, academic timeline, OpenWebinars certificates, and featured project cards.
-- Interactive DWECL curriculum portal ([`dwecl/index.html`](dwecl/index.html)) grouping 21 standalone JavaScript exercises and async katas.
-- Client-side GitHub repository viewer ([`visor.html`](visor.html)) with syntax highlighting and live iframe sandbox execution.
-- Automated testing and code quality suite in `dwecl/` powered by Jest (21 co-located `.test.js` suites), ESLint, Prettier, and an HTML guide for instructors ([`dwecl/guia-profesor.html`](dwecl/guia-profesor.html)).
+- Interactive DWECL curriculum portal ([`dwecl/index.html`](dwecl/index.html)) grouping 21 first-term exercises (`dwecl/ejercicios/trimestre-1/`), async katas (`dwecl/katas/asincronia-js/`), and a ready slot for second-term exercises (`dwecl/ejercicios/trimestre-2/`).
+- Client-side GitHub repository viewer ([`visor.html`](visor.html)) with syntax highlighting and live HTML/JS/TypeScript iframe sandbox execution.
+- Automated testing and code quality suite in `dwecl/` powered by Jest (21 co-located `.test.js` suites), ESLint, Prettier, and an HTML guide for instructors ([`dwecl/docs/guia-profesor.html`](dwecl/docs/guia-profesor.html)).
 
 ## Installation
 

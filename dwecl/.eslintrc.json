@@ -14,7 +14,7 @@
   },
   "overrides": [
     {
-      "files": ["kata_asincroniaJS/*.js"],
+      "files": ["katas/asincronia-js/*.js"],
       "rules": {
         "getter-return": "off",
         "no-unused-vars": "off"

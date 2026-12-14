@@ -1,0 +1,4 @@
+/* Tema cromático del ejercicio (hereda reglas de ../../../shared/ejercicio.css) */
+:root {
+  --hue: 158;
+}

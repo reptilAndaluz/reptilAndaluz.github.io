@@ -1037,7 +1037,7 @@
       { path: "assets/css/portfolio.css", size: 15000, type: "blob" },
       { path: "assets/js/portfolio.js", size: 5200, type: "blob" },
       { path: "dwecl/index.html", size: 6000, type: "blob" },
-      { path: "dwecl/guia-profesor.html", size: 16000, type: "blob" },
+      { path: "dwecl/docs/guia-profesor.html", size: 16000, type: "blob" },
       { path: "dwecl/package.json", size: 500, type: "blob" },
       { path: "dwecl/.eslintrc.json", size: 220, type: "blob" },
       { path: "dwecl/.prettierrc.json", size: 100, type: "blob" },
@@ -1046,28 +1046,30 @@
     ];
     for (var i = 1; i <= 21; i++) {
       var padded = i < 10 ? "0" + i : String(i);
-      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/index.html", size: 1000, type: "blob" });
-      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/script.js", size: 1200, type: "blob" });
-      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/style.css", size: 120, type: "blob" });
-      files.push({ path: "dwecl/ejercicios/ejercicio-" + padded + "/ejercicio-" + padded + ".test.js", size: 400, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/trimestre-1/ejercicio-" + padded + "/index.html", size: 1000, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/trimestre-1/ejercicio-" + padded + "/script.js", size: 1200, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/trimestre-1/ejercicio-" + padded + "/style.css", size: 120, type: "blob" });
+      files.push({ path: "dwecl/ejercicios/trimestre-1/ejercicio-" + padded + "/ejercicio-" + padded + ".test.js", size: 400, type: "blob" });
     }
-    files.push({ path: "dwecl/kata_asincroniaJS/index.html", size: 4500, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/style.css", size: 3000, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata1.js", size: 300, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata2.js", size: 200, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata3.js", size: 300, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata4.js", size: 300, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata5.js", size: 500, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata6.js", size: 400, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata7.js", size: 1100, type: "blob" });
-    files.push({ path: "dwecl/kata_asincroniaJS/codekata9.js", size: 1050, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/index.html", size: 4500, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/style.css", size: 3000, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata1.js", size: 300, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata2.js", size: 200, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata3.js", size: 300, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata4.js", size: 300, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata5.js", size: 500, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata6.js", size: 400, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata7.js", size: 1100, type: "blob" });
+    files.push({ path: "dwecl/katas/asincronia-js/codekata9.js", size: 1050, type: "blob" });
     return files;
   }
 
   const SUBPROJECT_PREFIXES = [
-    { name: "ejercicios", prefix: "dwecl/ejercicios" },
+    { name: "trimestre-1", prefix: "dwecl/ejercicios/trimestre-1" },
+    { name: "trimestre-2", prefix: "dwecl/ejercicios/trimestre-2" },
+    { name: "katas", prefix: "dwecl/katas/asincronia-js" },
     { name: "shared", prefix: "dwecl/shared" },
-    { name: "kata_asincroniaJS", prefix: "dwecl/kata_asincroniaJS" }
+    { name: "docs", prefix: "dwecl/docs" }
   ];
 
   function findSubprojectForPath(filePath) {
@@ -1288,10 +1290,10 @@
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = externalPagesUrl;
       state.currentHtmlTarget = filePath;
-    } else if (filePath.startsWith("dwecl/kata_asincroniaJS")) {
+    } else if (filePath.startsWith("dwecl/katas/asincronia-js")) {
       var kataNumMatch = filePath.match(/codekata(\d+)\.js$/);
       var kataAnchor = kataNumMatch ? ("#kata-" + kataNumMatch[1]) : "";
-      var kataIndex = "dwecl/kata_asincroniaJS/index.html" + kataAnchor;
+      var kataIndex = "dwecl/katas/asincronia-js/index.html" + kataAnchor;
       dom.btnLaunchPreview.classList.remove("hidden");
       dom.btnLaunchPreview.textContent = "Ver Ejecución";
       dom.btnOpenExternal.classList.remove("hidden");
