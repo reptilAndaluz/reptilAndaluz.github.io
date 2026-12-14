@@ -532,6 +532,7 @@
     }
     .console-entry { margin: 0.15rem 0; word-break: break-all; }
     .console-log { color: #85e89d; }
+    .console-warn { color: #ffab70; }
     .console-error { color: #f97583; }
 
     /* Estado / Mensajes */
@@ -809,7 +810,10 @@
     activeMode: "code",
     themeDark: true,
     token: localStorage.getItem("gh_token") || "",
-    currentHtmlTarget: null
+    currentHtmlTarget: null,
+    currentCode: "",
+    tsLoadPromise: null,
+    activeBlobUrls: []
   };
 
   const dom = {
@@ -1163,7 +1167,8 @@
   /* ── Badges y lenguajes ── */
 
   function getBadgeClass(filename) {
-    if (filename.endsWith(".ts")) return { class: "badge-ts", text: "TS" };
+    if (filename.endsWith(".tsx")) return { class: "badge-ts", text: "TSX" };
+    if (/\.(?:ts|mts|cts)$/i.test(filename)) return { class: "badge-ts", text: "TS" };
     if (filename.endsWith(".js") || filename.endsWith(".mjs")) return { class: "badge-js", text: "JS" };
     if (filename.endsWith(".html") || filename.endsWith(".htm")) return { class: "badge-html", text: "HTML" };
     if (filename.endsWith(".css") || filename.endsWith(".scss")) return { class: "badge-css", text: "CSS" };
@@ -1172,10 +1177,20 @@
     return { class: "badge-other", text: filename.split(".").pop() || "FILE" };
   }
 
+  function isTypeScriptFile(filePath) {
+    var clean = (filePath || "").split("#")[0].split("?")[0];
+    return /\.(?:tsx?|mts|cts)$/i.test(clean) && !/\.d\.(?:ts|mts|cts)$/i.test(clean);
+  }
+
+  function isJavaScriptFile(filePath) {
+    var clean = (filePath || "").split("#")[0].split("?")[0];
+    return /\.(?:jsx?|mjs|cjs)$/i.test(clean);
+  }
+
   function detectLanguage(filename) {
     var ext = filename.split(".").pop().toLowerCase();
     var map = {
-      ts: "typescript", tsx: "typescript",
+      ts: "typescript", tsx: "typescript", mts: "typescript", cts: "typescript",
       js: "javascript", jsx: "javascript", mjs: "javascript", cjs: "javascript",
       html: "xml", htm: "xml", xml: "xml", svg: "xml",
       css: "css", scss: "css",
@@ -1273,6 +1288,7 @@
     // Determinar si podemos mostrar ejecución
     if (filePath.endsWith(".html")) {
       dom.btnLaunchPreview.classList.remove("hidden");
+      dom.btnLaunchPreview.textContent = "Ver Ejecución";
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = externalPagesUrl;
       state.currentHtmlTarget = filePath;
@@ -1281,6 +1297,7 @@
       var kataAnchor = kataNumMatch ? ("#kata-" + kataNumMatch[1]) : "";
       var kataIndex = "dwecl/kata_asincroniaJS/index.html" + kataAnchor;
       dom.btnLaunchPreview.classList.remove("hidden");
+      dom.btnLaunchPreview.textContent = "Ver Ejecución";
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, kataIndex);
       state.currentHtmlTarget = kataIndex;
@@ -1288,32 +1305,36 @@
       var claseAnchor = filePath.endsWith("decorador.js") ? "#decorador" : "";
       var claseIndex = "dwecl/decoradores/index.html" + claseAnchor;
       dom.btnLaunchPreview.classList.remove("hidden");
+      dom.btnLaunchPreview.textContent = "Ver Ejecución";
       dom.btnOpenExternal.classList.remove("hidden");
       dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, claseIndex);
       state.currentHtmlTarget = claseIndex;
+    } else if (isTypeScriptFile(filePath)) {
+      dom.btnLaunchPreview.classList.remove("hidden");
+      dom.btnLaunchPreview.textContent = "Ejecutar TS";
+      dom.btnOpenExternal.classList.add("hidden");
+      state.currentHtmlTarget = filePath;
     } else {
       var currentProjFiles = state.projects[state.activeProject] || [];
       var projectIndex = currentProjFiles.find(function(f) { return f.path.endsWith("index.html"); });
       if (projectIndex) {
         dom.btnLaunchPreview.classList.remove("hidden");
+        dom.btnLaunchPreview.textContent = "Ver Ejecución";
         dom.btnOpenExternal.classList.remove("hidden");
         dom.btnOpenExternal.href = getGitHubPagesUrl(state.owner, state.repo, projectIndex.path);
         state.currentHtmlTarget = projectIndex.path;
       } else {
         dom.btnLaunchPreview.classList.add("hidden");
         dom.btnOpenExternal.classList.add("hidden");
+        state.currentHtmlTarget = null;
       }
     }
 
     showStatus("Descargando archivo...");
 
     try {
-      var res = await fetch(rawUrl).catch(function() { return null; });
-      if (!res || !res.ok) {
-        res = await fetch(filePath).catch(function() { return null; });
-      }
-      if (!res || !res.ok) throw new Error("HTTP " + (res ? res.status : "Offline"));
-      var text = await res.text();
+      var text = await fetchRepoText(filePath);
+      state.currentCode = text;
 
       displayCode(text, filePath, fileSize || text.length);
       
@@ -1324,7 +1345,7 @@
       newUrl.searchParams.set("f", filePath);
       window.history.replaceState({}, "", newUrl);
 
-      if (state.activeMode === "preview" && filePath.endsWith(".html")) {
+      if (state.activeMode === "preview" && (filePath.endsWith(".html") || isTypeScriptFile(filePath))) {
         launchExecution(filePath);
       }
     } catch (err) {
@@ -1371,10 +1392,45 @@
     dom.fileMeta.textContent = lines + " líneas • " + formatBytes(size);
   }
 
-  /* ── EJECUCIÓN INTERACTIVA EN IFRAME ── */
+  /* ── EJECUCIÓN INTERACTIVA EN IFRAME (HTML / JS / TypeScript) ── */
+
+  function getRawBaseUrl() {
+    return "https://raw.githubusercontent.com/" + state.owner + "/" + state.repo + "/" + state.branch + "/";
+  }
+
+  async function fetchRepoText(filePath) {
+    var cleanPath = (filePath || "").split("#")[0].split("?")[0].replace(/^\/+/, "");
+    var rawUrl = getRawBaseUrl() + cleanPath;
+    var res = await fetch(rawUrl).catch(function() { return null; });
+    if (!res || !res.ok) {
+      res = await fetch(cleanPath).catch(function() { return null; });
+    }
+    if (!res || !res.ok) {
+      throw new Error("HTTP " + (res ? res.status : "Offline"));
+    }
+    return res.text();
+  }
+
+  function revokeBlobUrls() {
+    while (state.activeBlobUrls.length > 0) {
+      try {
+        URL.revokeObjectURL(state.activeBlobUrls.pop());
+      } catch (e) {}
+    }
+  }
+
+  function registerBlobUrl(content, mimeType) {
+    var url = URL.createObjectURL(new Blob([content], { type: mimeType || "text/javascript" }));
+    state.activeBlobUrls.push(url);
+    return url;
+  }
 
   function resolveRelativePath(baseDir, relPath) {
-    var cleanRel = (relPath || "").replace(/^\.\//, "");
+    var clean = (relPath || "").split("#")[0].split("?")[0];
+    if (clean.startsWith("/")) {
+      return clean.replace(/^\/+/, "");
+    }
+    var cleanRel = clean.replace(/^\.\//, "");
     var parts = baseDir ? baseDir.split("/").filter(Boolean) : [];
     cleanRel.split("/").forEach(function(seg) {
       if (seg === "..") {
@@ -1386,52 +1442,312 @@
     return parts.join("/");
   }
 
-  async function launchExecution(htmlPath) {
-    if (!htmlPath) {
-      htmlPath = state.currentHtmlTarget;
+  function loadExternalScript(src) {
+    return new Promise(function(resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = function() { resolve(); };
+      script.onerror = function() { reject(new Error("No se pudo cargar " + src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function ensureTypeScriptCompiler() {
+    if (window.ts && typeof window.ts.transpileModule === "function") {
+      return Promise.resolve(window.ts);
     }
-    if (!htmlPath) {
-      showToast("No hay un archivo HTML seleccionado para ejecutar");
+    if (state.tsLoadPromise) {
+      return state.tsLoadPromise;
+    }
+    state.tsLoadPromise = loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/typescript/5.7.3/typescript.min.js")
+      .catch(function() {
+        return loadExternalScript("https://cdn.jsdelivr.net/npm/typescript@5.7.3/lib/typescript.js");
+      })
+      .then(function() {
+        if (!window.ts || typeof window.ts.transpileModule !== "function") {
+          throw new Error("El compilador de TypeScript no está disponible.");
+        }
+        return window.ts;
+      })
+      .catch(function(err) {
+        state.tsLoadPromise = null;
+        throw err;
+      });
+    return state.tsLoadPromise;
+  }
+
+  function transpileTypeScript(code, filePath, useModuleSyntax) {
+    var result = window.ts.transpileModule(code, {
+      fileName: filePath,
+      reportDiagnostics: true,
+      compilerOptions: {
+        target: window.ts.ScriptTarget.ES2022,
+        module: useModuleSyntax ? window.ts.ModuleKind.ESNext : window.ts.ModuleKind.None,
+        jsx: window.ts.JsxEmit.React,
+        esModuleInterop: true,
+        allowJs: true,
+        isolatedModules: true
+      }
+    });
+    if (result.diagnostics && result.diagnostics.length > 0) {
+      result.diagnostics.forEach(function(diag) {
+        var msg = window.ts.flattenDiagnosticMessageText(diag.messageText, "\n");
+        addConsoleLog("TS diagnóstico (" + filePath + "): " + msg, "warn");
+      });
+    }
+    return result.outputText;
+  }
+
+  function resolveModuleInTree(fromFilePath, specifier) {
+    var fromDir = fromFilePath.includes("/") ? fromFilePath.substring(0, fromFilePath.lastIndexOf("/")) : "";
+    var base = resolveRelativePath(fromDir, specifier);
+    var treePaths = new Set((state.tree || []).map(function(item) { return item.path; }));
+
+    var candidates = [base];
+    if (/\.(?:js|jsx|mjs)$/i.test(base)) {
+      var noJs = base.replace(/\.(?:js|jsx|mjs)$/i, "");
+      candidates.push(noJs + ".ts", noJs + ".tsx", noJs + ".mts");
+    } else if (!/\.[a-z0-9]+$/i.test(base)) {
+      candidates.push(
+        base + ".ts",
+        base + ".tsx",
+        base + ".mts",
+        base + ".js",
+        base + ".jsx",
+        base + ".mjs",
+        base + "/index.ts",
+        base + "/index.tsx",
+        base + "/index.js"
+      );
+    }
+
+    for (var i = 0; i < candidates.length; i++) {
+      if (treePaths.has(candidates[i])) {
+        return candidates[i];
+      }
+    }
+    return candidates.length > 1 && /\.[a-z0-9]+$/i.test(base) ? base : candidates[1] || base;
+  }
+
+  function findStaticAndDynamicSpecifiers(jsCode) {
+    var specs = [];
+    var patterns = [
+      /(?:^|[^\w$.])(?:import|export)\s+(?:[^"'`]*?\s+from\s+)?(["'])([^"']+)\1/gm,
+      /(?:^|[^\w$.])import\s*\(\s*(["'])([^"']+)\1\s*\)/gm
+    ];
+    patterns.forEach(function(regex) {
+      var match;
+      while ((match = regex.exec(jsCode)) !== null) {
+        if (specs.indexOf(match[2]) === -1) specs.push(match[2]);
+      }
+    });
+    return specs;
+  }
+
+  function rewriteSpecifier(jsCode, rawSpecifier, replacementUrl) {
+    var escaped = rawSpecifier.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var fromRe = new RegExp("((?:import|export)\\s+(?:[^\"'`]*?\\s+from\\s+)?[\"'])" + escaped + "([\"'])", "gm");
+    var dynRe = new RegExp("(import\\s*\\(\\s*[\"'])" + escaped + "([\"']\\s*\\))", "gm");
+    return jsCode
+      .replace(fromRe, "$1" + replacementUrl + "$2")
+      .replace(dynRe, "$1" + replacementUrl + "$2");
+  }
+
+  async function bundleScriptEntry(entryPath, initialSource, cache) {
+    var moduleCache = cache || {};
+    var cleanPath = entryPath.split("#")[0].split("?")[0].replace(/^\/+/, "");
+
+    if (moduleCache[cleanPath]) {
+      return moduleCache[cleanPath];
+    }
+
+    var source = typeof initialSource === "string" ? initialSource : await fetchRepoText(cleanPath);
+    var lower = cleanPath.toLowerCase();
+    var jsCode = source;
+
+    if (lower.endsWith(".css")) {
+      jsCode = "var __style=document.createElement('style');__style.textContent=" + JSON.stringify(source) + ";document.head.appendChild(__style);";
+      var cssBlob = registerBlobUrl(jsCode, "text/javascript");
+      moduleCache[cleanPath] = { jsCode: jsCode, isModule: true, blobUrl: cssBlob };
+      return moduleCache[cleanPath];
+    }
+
+    if (lower.endsWith(".json")) {
+      jsCode = "export default " + source + ";";
+      var jsonBlob = registerBlobUrl(jsCode, "text/javascript");
+      moduleCache[cleanPath] = { jsCode: jsCode, isModule: true, blobUrl: jsonBlob };
+      return moduleCache[cleanPath];
+    }
+
+    var hasRawModuleSyntax = /^\s*(?:import|export)\b/m.test(source);
+    if (isTypeScriptFile(cleanPath)) {
+      await ensureTypeScriptCompiler();
+      jsCode = transpileTypeScript(source, cleanPath, hasRawModuleSyntax);
+    }
+
+    var specifiers = findStaticAndDynamicSpecifiers(jsCode);
+    var isModule = hasRawModuleSyntax || /^\s*(?:import|export)\b/m.test(jsCode);
+
+    // Marcador temporal para evitar bucles en imports circulares
+    var placeholder = { jsCode: "", isModule: isModule, blobUrl: "" };
+    moduleCache[cleanPath] = placeholder;
+
+    for (var i = 0; i < specifiers.length; i++) {
+      var spec = specifiers[i];
+      if (spec.startsWith("./") || spec.startsWith("../") || spec.startsWith("/")) {
+        var resolvedTarget = resolveModuleInTree(cleanPath, spec);
+        try {
+          var dep = await bundleScriptEntry(resolvedTarget, null, moduleCache);
+          if (dep && dep.blobUrl) {
+            jsCode = rewriteSpecifier(jsCode, spec, dep.blobUrl);
+            addConsoleLog("Módulo vinculado: " + resolvedTarget, "log");
+          }
+        } catch (err) {
+          addConsoleLog("No se pudo resolver import '" + spec + "' (" + err.message + ")", "warn");
+        }
+      } else if (!/^https?:\/\/|^blob:|^data:/i.test(spec)) {
+        addConsoleLog("Dependencia externa '" + spec + "' no disponible directamente en el sandbox del navegador.", "warn");
+      }
+    }
+
+    placeholder.jsCode = jsCode;
+    placeholder.isModule = isModule;
+    placeholder.blobUrl = registerBlobUrl(jsCode, "text/javascript");
+    return placeholder;
+  }
+
+  function buildConsoleHookScript(echoInsideIframe) {
+    return (
+      '<script>' +
+      '(function() {' +
+      '  var origLog = console.log, origInfo = console.info, origWarn = console.warn, origErr = console.error;' +
+      '  function formatArg(a) {' +
+      '    if (a instanceof Error) return a.stack || a.message;' +
+      '    if (typeof a === "object" && a !== null) { try { return JSON.stringify(a, null, 2); } catch (e) { return String(a); } }' +
+      '    return String(a);' +
+      '  }' +
+      '  function appendDom(level, text) {' +
+      (echoInsideIframe
+        ? '    var list = document.getElementById("ts-console-output");' +
+          '    if (list) {' +
+          '      var empty = document.getElementById("ts-console-empty");' +
+          '      if (empty) empty.remove();' +
+          '      var li = document.createElement("li");' +
+          '      li.className = "ts-log ts-log-" + level;' +
+          '      li.textContent = "[" + level.toUpperCase() + "] " + text;' +
+          '      list.appendChild(li);' +
+          '    }'
+        : '') +
+      '  }' +
+      '  function send(type, args) {' +
+      '    var msg = Array.from(args).map(formatArg).join(" ");' +
+      '    appendDom(type, msg);' +
+      '    window.parent.postMessage({ type: "CONSOLE_" + type.toUpperCase(), msg: msg }, "*");' +
+      '  }' +
+      '  console.log = function() { send("log", arguments); origLog.apply(console, arguments); };' +
+      '  console.info = function() { send("log", arguments); origInfo.apply(console, arguments); };' +
+      '  console.warn = function() { send("warn", arguments); origWarn.apply(console, arguments); };' +
+      '  console.error = function() { send("error", arguments); origErr.apply(console, arguments); };' +
+      '  window.onerror = function(msg, url, line) { send("error", ["Error línea " + line + ": " + msg]); };' +
+      '  window.addEventListener("unhandledrejection", function(ev) { send("error", ["Promise rechazada:", ev.reason]); });' +
+      '})();' +
+      '<\/script>'
+    );
+  }
+
+  function escapeScriptEndTag(jsText) {
+    return (jsText || "").replace(/<\/script>/gi, "<\\/script>");
+  }
+
+  async function executeTypeScriptFile(tsPath) {
+    var cleanTsPath = (tsPath || "").split("#")[0].split("?")[0];
+    state.currentHtmlTarget = cleanTsPath;
+    switchMode("preview");
+
+    dom.previewTitle.textContent = "▶ Ejecutando TypeScript: " + cleanTsPath;
+    dom.btnPreviewExternal.classList.add("hidden");
+
+    clearConsole();
+    revokeBlobUrls();
+    addConsoleLog("Cargando compilador TypeScript en navegador...", "log");
+
+    try {
+      var tsLib = await ensureTypeScriptCompiler();
+      addConsoleLog("Compilador TypeScript v" + tsLib.version + " listo.", "log");
+
+      var initialCode = (state.currentFile === cleanTsPath && state.currentCode)
+        ? state.currentCode
+        : await fetchRepoText(cleanTsPath);
+
+      var bundled = await bundleScriptEntry(cleanTsPath, initialCode);
+      addConsoleLog("Transpilación completada (" + (bundled.isModule ? "ES Module" : "Script") + "). Ejecutando...", "log");
+
+      var safeCode = escapeScriptEndTag(bundled.jsCode);
+      var scriptTag = bundled.isModule
+        ? '<script type="module">\n' + safeCode + '\n<\/script>'
+        : '<script>\n' + safeCode + '\n<\/script>';
+
+      var sandboxHtml =
+        '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">' +
+        '<style>' +
+        'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:1.25rem;background:#0d1117;color:#e6edf3;}' +
+        '.ts-banner{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 0.9rem;margin-bottom:1rem;background:#161b22;border:1px solid #30363d;border-left:4px solid #3178c6;border-radius:6px;font-size:0.85rem;}' +
+        '.ts-badge{background:#3178c6;color:#fff;padding:0.15rem 0.45rem;border-radius:4px;font-weight:700;font-size:0.72rem;}' +
+        '#ts-console-output{list-style:none;margin:0;padding:0.75rem 0.9rem;background:#161b22;border:1px solid #30363d;border-radius:6px;font-family:"Fira Code",monospace;font-size:0.84rem;white-space:pre-wrap;word-break:break-word;}' +
+        '.ts-log{padding:0.25rem 0;border-bottom:1px solid #21262d;}.ts-log:last-child{border-bottom:none;}' +
+        '.ts-log-log{color:#e6edf3;}.ts-log-warn{color:#f0b429;}.ts-log-error{color:#ff7b72;}' +
+        '#app,#root{margin-bottom:1rem;}' +
+        '</style>' +
+        buildConsoleHookScript(true) +
+        '</head><body>' +
+        '<div class="ts-banner"><span><strong>' + escapeHtml(cleanTsPath) + '</strong></span><span class="ts-badge">TS ' + escapeHtml(tsLib.version) + '</span></div>' +
+        '<div id="app"></div><div id="root"></div>' +
+        '<ul id="ts-console-output"><li id="ts-console-empty" style="color:#8b949e;">// Sin salida en console.log todavía</li></ul>' +
+        scriptTag +
+        '</body></html>';
+
+      dom.previewFrame.srcdoc = sandboxHtml;
+    } catch (err) {
+      addConsoleLog("Error ejecutando TypeScript: " + err.message, "error");
+      dom.previewFrame.srcdoc =
+        '<div style="font-family:sans-serif; padding:2rem; color:#e63946;"><h3>Error en TypeScript</h3><p>' +
+        escapeHtml(err.message) +
+        '</p></div>';
+    }
+  }
+
+  async function launchExecution(targetPath) {
+    if (!targetPath) {
+      targetPath = state.currentHtmlTarget;
+    }
+    if (!targetPath) {
+      showToast("No hay un archivo ejecutable seleccionado");
       return;
     }
 
+    if (isTypeScriptFile(targetPath)) {
+      return executeTypeScriptFile(targetPath);
+    }
+
+    var htmlPath = targetPath;
     state.currentHtmlTarget = htmlPath;
     switchMode("preview");
-    
+
     dom.previewTitle.textContent = "▶ Ejecutando: " + htmlPath;
+    dom.btnPreviewExternal.classList.remove("hidden");
     dom.btnPreviewExternal.href = getGitHubPagesUrl(state.owner, state.repo, htmlPath);
 
     clearConsole();
+    revokeBlobUrls();
     addConsoleLog("Iniciando entorno de ejecución interactiva...", "log");
 
     try {
       var cleanHtmlPath = (htmlPath || "").split('#')[0];
       var baseDir = cleanHtmlPath.includes("/") ? cleanHtmlPath.substring(0, cleanHtmlPath.lastIndexOf("/")) : "";
-      var rawBase = "https://raw.githubusercontent.com/" + state.owner + "/" + state.repo + "/" + state.branch + "/";
-      var rawHtmlUrl = rawBase + cleanHtmlPath;
-      
-      var htmlRes = await fetch(rawHtmlUrl).catch(function() { return null; });
-      if (!htmlRes || !htmlRes.ok) {
-        htmlRes = await fetch(cleanHtmlPath).catch(function() { return null; });
-      }
-      if (!htmlRes || !htmlRes.ok) throw new Error("No se pudo cargar HTML");
-      var htmlContent = await htmlRes.text();
+      var htmlContent = await fetchRepoText(cleanHtmlPath);
 
-      // Script inyectado para capturar console.log/error dentro del iframe
-      var consoleScript =
-        '<script>' +
-        '(function() {' +
-        '  var origLog = console.log, origWarn = console.warn, origErr = console.error;' +
-        '  function send(type, args) {' +
-        '    var msg = Array.from(args).map(function(a) { return typeof a === "object" ? JSON.stringify(a) : String(a); }).join(" ");' +
-        '    window.parent.postMessage({ type: "CONSOLE_" + type.toUpperCase(), msg: msg }, "*");' +
-        '  }' +
-        '  console.log = function() { send("log", arguments); origLog.apply(console, arguments); };' +
-        '  console.warn = function() { send("warn", arguments); origWarn.apply(console, arguments); };' +
-        '  console.error = function() { send("error", arguments); origErr.apply(console, arguments); };' +
-        '  window.onerror = function(msg, url, line) { send("error", ["Error línea " + line + ": " + msg]); };' +
-        '})();' +
-        '<\/script>';
+      var consoleScript = buildConsoleHookScript(false);
 
       if (htmlContent.includes("<head>")) {
         htmlContent = htmlContent.replace("<head>", "<head>" + consoleScript);
@@ -1451,41 +1767,40 @@
         if (!cr.href.startsWith("http://") && !cr.href.startsWith("https://")) {
           var targetCssPath = resolveRelativePath(baseDir, cr.href);
           try {
-            var cssRes = await fetch(rawBase + targetCssPath).catch(function() { return null; });
-            if (!cssRes || !cssRes.ok) {
-              cssRes = await fetch(targetCssPath).catch(function() { return null; });
-            }
-            if (cssRes && cssRes.ok) {
-              var cssText = await cssRes.text();
-              htmlContent = htmlContent.replace(cr.fullTag, "<style>/* " + cr.href + " */\n" + cssText + "</style>");
-              addConsoleLog("CSS vinculado: " + cr.href, "log");
-            }
-          } catch(e) {}
+            var cssText = await fetchRepoText(targetCssPath);
+            htmlContent = htmlContent.replace(cr.fullTag, "<style>/* " + cr.href + " */\n" + cssText + "</style>");
+            addConsoleLog("CSS vinculado: " + cr.href, "log");
+          } catch (e) {}
         }
       }
 
-      // Resolver JS relativos → inline <script>
-      var jsRegex = /<script\s+[^>]*src=["']([^"']+)["'][^>]*>\s*<\/script>/gi;
+      // Resolver JS y TypeScript relativos → inline <script> (transpilando .ts/.tsx)
+      var jsRegex = /<script\b([^>]*)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi;
       var jsMatch;
       var jsReplacements = [];
       while ((jsMatch = jsRegex.exec(htmlContent)) !== null) {
-        jsReplacements.push({ fullTag: jsMatch[0], src: jsMatch[1] });
+        jsReplacements.push({
+          fullTag: jsMatch[0],
+          attrs: (jsMatch[1] || "") + " " + (jsMatch[3] || ""),
+          src: jsMatch[2]
+        });
       }
       for (var ji = 0; ji < jsReplacements.length; ji++) {
         var jr = jsReplacements[ji];
         if (!jr.src.startsWith("http://") && !jr.src.startsWith("https://")) {
-          var targetJsPath = resolveRelativePath(baseDir, jr.src);
+          var targetScriptPath = resolveRelativePath(baseDir, jr.src);
           try {
-            var jsRes = await fetch(rawBase + targetJsPath).catch(function() { return null; });
-            if (!jsRes || !jsRes.ok) {
-              jsRes = await fetch(targetJsPath).catch(function() { return null; });
-            }
-            if (jsRes && jsRes.ok) {
-              var jsText = await jsRes.text();
-              htmlContent = htmlContent.replace(jr.fullTag, "<script>/* " + jr.src + " */\n" + jsText + "\n<\/script>");
-              addConsoleLog("Script cargado: " + jr.src, "log");
-            }
-          } catch(e) {}
+            var bundled = await bundleScriptEntry(targetScriptPath, null);
+            var isMod = bundled.isModule || /type=["']module["']/i.test(jr.attrs);
+            var scriptOpen = isMod ? '<script type="module">' : '<script>';
+            htmlContent = htmlContent.replace(
+              jr.fullTag,
+              scriptOpen + "/* " + jr.src + " */\n" + escapeScriptEndTag(bundled.jsCode) + "\n<\/script>"
+            );
+            addConsoleLog((isTypeScriptFile(targetScriptPath) ? "TypeScript transpilado: " : "Script cargado: ") + jr.src, "log");
+          } catch (e) {
+            addConsoleLog("No se pudo cargar script " + jr.src + " (" + e.message + ")", "warn");
+          }
         }
       }
 
@@ -1494,13 +1809,13 @@
 
     } catch (err) {
       addConsoleLog("Error al ejecutar: " + err.message, "error");
-      dom.previewFrame.srcdoc = '<div style="font-family:sans-serif; padding:2rem; color:#e63946;"><h3>Error de Ejecución</h3><p>' + err.message + '</p></div>';
+      dom.previewFrame.srcdoc = '<div style="font-family:sans-serif; padding:2rem; color:#e63946;"><h3>Error de Ejecución</h3><p>' + escapeHtml(err.message) + '</p></div>';
     }
   }
 
   window.addEventListener("message", function(event) {
     if (event.data && event.data.type && event.data.type.startsWith("CONSOLE_")) {
-      var type = event.data.type === "CONSOLE_ERROR" ? "error" : "log";
+      var type = event.data.type === "CONSOLE_ERROR" ? "error" : (event.data.type === "CONSOLE_WARN" ? "warn" : "log");
       addConsoleLog(event.data.msg, type);
     }
   });
