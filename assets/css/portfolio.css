@@ -255,10 +255,6 @@
   color: #d97706;
 }
 
-[data-theme="light"] .avatar-ambient-glow {
-  display: none;
-}
-
 [data-theme="light"] .avatar-img {
   border-color: #f59e0b;
 }
@@ -502,10 +498,6 @@ img {
   width: 80px;
   height: 80px;
   flex-shrink: 0;
-}
-
-.avatar-ambient-glow {
-  display: none;
 }
 
 .avatar-img {
@@ -1251,44 +1243,6 @@ img {
   transform: translateY(-2px);
 }
 
-/* Compatibilidad con clases alternativas de footer */
-.footer-content {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem 0.85rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.75rem;
-  border-radius: 9999px;
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  min-height: 38px;
-}
-
-.footer-links a:hover {
-  color: var(--anil-light);
-  background: var(--anil-subtle);
-}
-
 /* Reglas de Footer en Pantallas Medianas y Grandes (>= 768px) */
 @media (min-width: 768px) {
   .footer-midu {
@@ -1298,22 +1252,11 @@ img {
     gap: 2rem;
   }
 
-  .footer-content {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
   .footer-copy {
     text-align: left;
   }
 
   .footer-links-row {
-    justify-content: flex-end;
-    gap: 0.5rem 1rem;
-  }
-
-  .footer-links {
     justify-content: flex-end;
     gap: 0.5rem 1rem;
   }
