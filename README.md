@@ -1,15 +1,15 @@
-# Adrián Burgos Tomé - Portfolio & DWECL
+# Adrián Burgos Tomé - Developer Portfolio
 
-Personal developer portfolio and interactive Client-Side Web Development (DWECL) exercise collection published on GitHub Pages, featuring a browser code viewer and an automated Jest test suite.
+Personal software developer portfolio built with semantic HTML5, responsive CSS custom properties (light/dark/system themes), and vanilla JavaScript, hosted on GitHub Pages.
 
-[![GitHub Stars](https://img.shields.io/github/stars/reptilAndaluz/reptilAndaluz.github.io?style=for-the-badge&logo=github&label=Stars)](https://github.com/reptilAndaluz/reptilAndaluz.github.io/stargazers) [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![Jest](https://img.shields.io/badge/Jest-30.x-C21325?style=for-the-badge&logo=jest&logoColor=white)](https://jestjs.io/) [![ESLint](https://img.shields.io/badge/ESLint-8.x-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)](https://eslint.org/) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://reptilandaluz.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/reptilAndaluz/reptilAndaluz.github.io?style=for-the-badge&logo=github&label=Stars)](https://github.com/reptilAndaluz/reptilAndaluz.github.io/stargazers) [![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML) [![CSS3](https://img.shields.io/badge/CSS3-Design%20Tokens-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS) [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://reptilandaluz.github.io/)
 
 ## Features
 
-- Responsive developer portfolio ([`index.html`](index.html)) with dark/light theme persistence, academic timeline, OpenWebinars certificates, and featured project cards.
-- Interactive DWECL curriculum portal ([`dwecl/index.html`](dwecl/index.html)) grouping 21 first-term exercises (`dwecl/ejercicios/trimestre-1/`), async katas (`dwecl/katas/asincronia-js/`), and a ready slot for second-term exercises (`dwecl/ejercicios/trimestre-2/`).
-- Client-side GitHub repository viewer ([`visor.html`](visor.html)) with syntax highlighting and live HTML/JS/TypeScript iframe sandbox execution.
-- Automated testing and code quality suite in `dwecl/` powered by Jest (21 co-located `.test.js` suites), ESLint, Prettier, and an HTML guide for instructors ([`dwecl/docs/guia-profesor.html`](dwecl/docs/guia-profesor.html)).
+- Accessible single-page portfolio ([`index.html`](index.html)) with skip links, `aria-live` status updates, Schema.org `Person` metadata, and responsive navigation.
+- Persistent light, dark, and system theme switching paired with scroll spy and one-click email copying in [`assets/js/portfolio.js`](assets/js/portfolio.js).
+- Curated showcase covering education timeline, verified OpenWebinars certificates, featured fullstack/cloud/infrastructure projects, and technology stack.
+- Zero build step required for production deployment; academic DWECL coursework and code viewer are hosted separately at [dwecl.burgoslabs.es](https://dwecl.burgoslabs.es/).
 
 ## Installation
 
@@ -20,28 +20,18 @@ Personal developer portfolio and interactive Client-Side Web Development (DWECL)
    git clone https://github.com/reptilAndaluz/reptilAndaluz.github.io.git
    cd reptilAndaluz.github.io
    ```
-2. Serve the repository root with any static HTTP server:
+2. Start a local static HTTP server from the repository root:
    ```bash
    python3 -m http.server 8080
    ```
-3. Open `http://localhost:8080/index.html` or `http://localhost:8080/dwecl/index.html` in your browser.
+3. Open `http://localhost:8080/index.html` in your browser.
 
-### Method 2: DWECL Test & Lint Toolchain
+### Method 2: Direct Browser File Open
 
-1. Navigate to the `dwecl/` workspace and install dev dependencies:
-   ```bash
-   cd dwecl
-   npm install
-   ```
-2. Run the Jest test suite, linter, or formatter:
-   ```bash
-   npm test
-   npm run lint
-   npm run format
-   ```
+1. Download or clone the repository locally.
+2. Open [`index.html`](index.html) directly in any modern browser.
 
 ## Requirements
 
-- **Web Browser**: Modern browser supporting ES6+ modules, CSS custom properties, and `localStorage`.
-- **Static HTTP Server**: Python 3 (`http.server`) or equivalent for local preview.
-- **Node.js & npm**: Required only to run Jest, ESLint, and Prettier inside [`dwecl/package.json`](dwecl/package.json).
+- **Web Browser**: Modern browser supporting ES6+, CSS custom properties, WebP images (with JPEG fallback), and `localStorage`.
+- **Static HTTP Server**: Python 3 (`http.server`) or any static server for local preview.

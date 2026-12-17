@@ -19,8 +19,28 @@
   <meta property="og:image:alt" content="Fotografía de Adrián Burgos Tomé">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Porfolio de Adrián Burgos (reptilAndaluz) · Desarrollador Web DAW">
-  <meta name="twitter:description" content="Proyectos web, prácticas DWECL con tests Jest e infraestructura GNU/Linux.">
+  <meta name="twitter:description" content="Desarrollo Web DAW, TypeScript, React, Hono, PHP/Laravel, Docker e infraestructura GNU/Linux.">
   <meta name="twitter:image" content="https://reptilandaluz.github.io/assets/img/adrian.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Adrián Burgos Tomé",
+    "alternateName": "reptilAndaluz",
+    "url": "https://reptilandaluz.github.io/",
+    "image": "https://reptilandaluz.github.io/assets/img/adrian.jpg",
+    "jobTitle": "Desarrollador Web Fullstack (DAW)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Granada",
+      "addressCountry": "ES"
+    },
+    "sameAs": [
+      "https://github.com/reptilAndaluz"
+    ]
+  }
+  </script>
 
   <title>Porfolio de Adrián Burgos (reptilAndaluz) - Desarrollador Web y Estudiante DAW</title>
 
@@ -63,10 +83,6 @@
         <a class="nav-link" href="#proyectos">Proyectos</a>
         <a class="nav-link" href="#stack">Stack</a>
         <a class="nav-link" href="#sobre-mi">Sobre mí</a>
-        <a class="nav-link nav-link-special" href="dwecl/index.html" title="Ver ejercicios de Entorno Cliente">
-          <span class="nav-text-desktop">Ejercicios DWECL ↗</span>
-          <span class="nav-text-mobile" aria-hidden="true">DWECL ↗</span>
-        </a>
         <a class="nav-link" href="mailto:adrianburgostome762@gmail.com">Contacto</a>
       </div>
 
@@ -173,22 +189,6 @@
           </svg>
           GitHub
         </a>
-
-        <a href="visor.html" class="social-pill social-pill-visor" title="Abrir Visor de Código GitHub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
-          Visor de Código
-        </a>
-
-        <a href="dwecl/index.html" class="social-pill" title="Ver módulo y ejercicios de Entorno Cliente">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-          Ejercicios DWECL
-        </a>
       </nav>
     </section>
 
@@ -219,9 +219,8 @@
               <p class="timeline-desc">
                 Grado Superior enfocado en el diseño, programación y despliegue de aplicaciones web. Especialización en desarrollo frontend (DWECL, JavaScript ES6+, testing unitario con Jest, manipulación del DOM y arquitecturas limpias), desarrollo backend (DWES, PHP y bases de datos relacionales) y entornos de despliegue.
               </p>
-              <a href="dwecl/index.html" class="timeline-link">
-                Ver prácticas de Entorno Cliente (DWECL)
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <a href="https://dwecl.burgoslabs.es" target="_blank" rel="noopener noreferrer" class="timeline-link">
+                Portal de prácticas DWECL (dwecl.burgoslabs.es) ↗
               </a>
             </div>
           </div>
@@ -626,25 +625,6 @@ app.<span class="tok-fn">post</span>(<span class="tok-str">'/api/contact'</span>
           Ver todos los repositorios en GitHub ↗
         </a>
       </div>
-
-      <!-- Banner Especial: Enlace a los Ejercicios de Entorno Cliente (DWECL) -->
-      <div class="dwecl-banner-card">
-        <div class="dwecl-banner-content">
-          <h3>Módulo DWECL · Ejercicios, Katas y Tests Jest</h3>
-          <p>
-            Explora los 21 ejercicios de fundamentos JS verificados con Jest y ESLint, las katas de asincronía y la guía docente de pruebas.
-          </p>
-        </div>
-        <div class="dwecl-banner-actions">
-          <a href="dwecl/index.html" class="btn-project btn-project-primary">
-            Explorar Ejercicios DWECL →
-          </a>
-          <a href="visor.html" class="btn-project">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            Abrir Visor
-          </a>
-        </div>
-      </div>
     </section>
 
     <!-- Sección Stack Tecnológico (#stack) -->
@@ -757,7 +737,6 @@ app.<span class="tok-fn">post</span>(<span class="tok-str">'/api/contact'</span>
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="dwecl/index.html">Ejercicios DWECL</a></li>
         <li><a href="mailto:adrianburgostome762@gmail.com">Contacto</a></li>
         <li><a href="#top" class="footer-back-to-top" title="Volver arriba"><span>Volver arriba</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></a></li>
       </ul>
