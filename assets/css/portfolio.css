@@ -143,12 +143,6 @@
   color: #b45309;
 }
 
-[data-theme="light"] .project-mockup-box {
-  background: #ffffff;
-  border-color: #e5e7eb;
-}
-
-[data-theme="light"] .project-card-midu:hover .project-mockup-box,
 [data-theme="light"] .project-card-midu:hover .project-preview-box {
   border-color: #d1d5db;
   box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.08);
@@ -236,32 +230,6 @@
   border-color: #86efac;
   color: #166534;
 }
-
-[data-theme="light"] .mockup-code {
-  color: #334155;
-}
-
-[data-theme="light"] .mockup-heading {
-  color: #09090b;
-}
-
-[data-theme="light"] .mockup-desc,
-[data-theme="light"] .mockup-label {
-  color: #4b5563;
-}
-
-[data-theme="light"] .mockup-stack-pill {
-  background: #f3f4f6;
-  border-color: #e5e7eb;
-  color: #374151;
-}
-
-[data-theme="light"] .tok-kw { color: #be123c; }
-[data-theme="light"] .tok-fn { color: #1d4ed8; }
-[data-theme="light"] .tok-str { color: #047857; }
-[data-theme="light"] .tok-accent { color: #4338ca; }
-[data-theme="light"] .tok-ok { color: #047857; }
-[data-theme="light"] .tok-purple { color: #7e22ce; }
 
 [data-theme="light"] .stack-card {
   background: #ffffff;
@@ -900,22 +868,6 @@ img {
   }
 }
 
-.project-mockup-box {
-  position: relative;
-  border-radius: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-mockup);
-  box-shadow: var(--shadow-mockup);
-  transition: all 0.4s ease;
-  min-height: 220px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem;
-}
-
-.project-card-midu:hover .project-mockup-box,
 .project-card-midu:hover .project-preview-box {
   transform: translateY(-4px);
   border-color: var(--border-hover);
@@ -1129,14 +1081,7 @@ img {
   color: #94a3b8;
 }
 
-/* Elementos internos reutilizables de los mockups */
-.mockup-topbar {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
-}
-
+/* Indicadores de ventana en previews */
 .mockup-dot {
   width: 10px;
   height: 10px;
@@ -1147,62 +1092,6 @@ img {
 .mockup-dot--red { background: #ef4444; }
 .mockup-dot--amber { background: #f59e0b; }
 .mockup-dot--green { background: #10b981; }
-
-.mockup-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: #94a3b8;
-  margin-left: auto;
-}
-
-.mockup-code {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: #cbd5e1;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-x: auto;
-}
-
-.mockup-heading {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.45rem;
-}
-
-.mockup-heading svg {
-  flex-shrink: 0;
-}
-
-.mockup-desc {
-  font-size: 0.82rem;
-  color: #94a3b8;
-  line-height: 1.5;
-  margin-bottom: 0.75rem;
-}
-
-.mockup-stack-pill {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #a5b4fc;
-  background: rgba(99, 102, 241, 0.08);
-  padding: 0.45rem 0.65rem;
-  border-radius: 6px;
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  line-height: 1.4;
-}
-
-.tok-kw { color: #f43f5e; }
-.tok-fn { color: #60a5fa; }
-.tok-str { color: #34d399; }
-.tok-accent { color: #a5b4fc; }
-.tok-ok { color: #34d399; }
-.tok-purple { color: #c084fc; }
 
 /* Botón copiar email */
 .social-pill-copy {
