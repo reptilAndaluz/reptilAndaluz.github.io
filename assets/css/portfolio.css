@@ -477,6 +477,21 @@ img {
 }
 
 /* ── Navbar Responsive Breakpoints ── */
+@media (max-width: 900px) {
+  .header-cv-prefix {
+    display: none;
+  }
+
+  .header-nav-links {
+    gap: 0.12rem;
+  }
+
+  .nav-link {
+    padding: 0.34rem 0.52rem;
+    font-size: 0.81rem;
+  }
+}
+
 @media (max-width: 768px) {
   .header-wrapper {
     margin-top: 0.75rem;
@@ -486,12 +501,12 @@ img {
   .header-nav {
     padding: 0.32rem 0.55rem;
     gap: 0.25rem;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
   }
 
   .nav-link {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.84rem;
+    padding: 0.34rem 0.48rem;
+    font-size: 0.8rem;
   }
 }
 
