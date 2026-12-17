@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Adrián Burgos Tomé">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <title>404 · Página no encontrada · Adrián Burgos Tomé</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <!-- Script anti-FOUC para resolver tema sin parpadeo visual -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('portfolio-theme') || 'system';
+        var resolved = saved;
+        if (saved === 'system') {
+          resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-setting', saved);
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div id="theme-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="header-wrapper">
+    <nav class="header-nav" aria-label="Navegación principal">
+      <div class="header-nav-links">
+        <a class="nav-link" href="/">Inicio</a>
+        <a class="nav-link" href="/#proyectos">Proyectos</a>
+        <a class="nav-link" href="/#stack">Stack</a>
+        <a class="nav-link" href="/#formacion">Formación</a>
+        <a class="nav-link" href="/#certificaciones">Certificaciones</a>
+        <a class="nav-link" href="/#sobre-mi">Sobre mí</a>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-dropdown-container">
+          <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Seleccionar tema (actualmente: según el sistema)" aria-haspopup="menu" aria-expanded="false" title="Cambiar tema">
+            <span id="theme-active-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </span>
+            <svg class="chevron-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div id="theme-dropdown-menu" class="theme-dropdown-menu hidden" role="menu" aria-label="Opciones de tema">
+            <button class="theme-option-btn" role="menuitemradio" aria-checked="false" data-theme-value="light" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <span>Claro</span>
+            </button>
+            <button class="theme-option-btn" role="menuitemradio" aria-checked="false" data-theme-value="dark" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Oscuro</span>
+            </button>
+            <button class="theme-option-btn" role="menuitemradio" aria-checked="false" data-theme-value="system" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>Sistema</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container error-main" id="main-content" tabindex="-1">
+    <section class="error-section" aria-labelledby="error-heading">
+      <p class="error-code">Error 404</p>
+      <h1 class="hero-title" id="error-heading">
+        <span class="gradient-name">Página no encontrada</span>
+      </h1>
+      <p class="hero-description error-description">
+        La ruta que intentas abrir no existe o ha sido movida. Puedes volver al porfolio principal para consultar los proyectos, formación y contacto.
+      </p>
+      <div class="social-pills-row">
+        <a href="/" class="social-pill social-pill-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Volver al inicio
+        </a>
+        <a href="/#proyectos" class="social-pill">Ver proyectos</a>
+      </div>
+    </section>
+
+    <footer class="footer-midu">
+      <div class="footer-copy">
+        <span>© 2026 <strong>Adrián Burgos Tomé</strong> · Porfolio DAW</span>
+      </div>
+      <ul class="footer-links-row">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#proyectos">Proyectos</a></li>
+        <li><a href="mailto:adrianburgostome762@gmail.com">Contacto</a></li>
+      </ul>
+    </footer>
+  </main>
+
+  <script src="/assets/js/portfolio.js" defer></script>
+</body>
+</html>

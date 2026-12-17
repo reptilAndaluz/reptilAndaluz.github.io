@@ -1699,7 +1699,36 @@ img {
   border-radius: 4px;
 }
 
-/* Respeto a preferencia de movimiento reducido (WCAG 2.1) */
+/* ── Página 404 ── */
+.error-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.error-section {
+  padding: 9rem 0 4rem;
+}
+
+.error-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--anil-light);
+  margin-bottom: 0.85rem;
+}
+
+[data-theme="light"] .error-code {
+  color: #b45309;
+}
+
+.error-description {
+  max-width: 58ch;
+}
+
+/* ── Respeto a preferencia de movimiento reducido (WCAG 2.1) ── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
