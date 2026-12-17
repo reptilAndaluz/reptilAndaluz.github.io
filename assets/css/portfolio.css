@@ -233,7 +233,6 @@
 [data-theme="light"] .tok-str { color: #047857; }
 [data-theme="light"] .tok-accent { color: #4338ca; }
 [data-theme="light"] .tok-ok { color: #047857; }
-[data-theme="light"] .tok-warn { color: #b45309; }
 [data-theme="light"] .tok-purple { color: #7e22ce; }
 
 [data-theme="light"] .stack-card {
@@ -1091,13 +1090,6 @@ img {
   margin-bottom: 0.75rem;
 }
 
-.mockup-status {
-  margin-top: 1.15rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-family: var(--font-mono);
-}
-
 .mockup-stack-pill {
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -1114,7 +1106,6 @@ img {
 .tok-str { color: #34d399; }
 .tok-accent { color: #a5b4fc; }
 .tok-ok { color: #34d399; }
-.tok-warn { color: #fbbf24; }
 .tok-purple { color: #c084fc; }
 
 /* Botón copiar email */
