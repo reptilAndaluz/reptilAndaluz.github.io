@@ -1504,7 +1504,7 @@ img {
   text-align: center;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .footer-copy strong {
