@@ -148,9 +148,31 @@
   border-color: #e5e7eb;
 }
 
-[data-theme="light"] .project-card-midu:hover .project-mockup-box {
+[data-theme="light"] .project-card-midu:hover .project-mockup-box,
+[data-theme="light"] .project-card-midu:hover .project-preview-box {
   border-color: #d1d5db;
   box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .project-preview-box {
+  background: #ffffff;
+  border-color: #e5e7eb;
+}
+
+[data-theme="light"] .preview-browser-bar {
+  background: #f3f4f6;
+  border-bottom-color: #e5e7eb;
+}
+
+[data-theme="light"] .preview-url-pill {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+[data-theme="light"] .preview-url-pill:hover {
+  color: #b45309;
+  border-color: #f59e0b;
 }
 
 [data-theme="light"] .btn-project {
@@ -798,10 +820,218 @@ img {
   padding: 1.5rem;
 }
 
-.project-card-midu:hover .project-mockup-box {
+.project-card-midu:hover .project-mockup-box,
+.project-card-midu:hover .project-preview-box {
   transform: translateY(-4px);
   border-color: var(--border-hover);
   box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Vista previa visual / en vivo para proyectos desplegados */
+.project-preview-box {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-mockup);
+  box-shadow: var(--shadow-mockup);
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-url-pill {
+  margin-left: 0.5rem;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.preview-url-pill:hover {
+  border-color: var(--anil-light);
+  color: #ffffff;
+}
+
+.preview-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #34d399;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.preview-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.preview-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b0f19;
+}
+
+.preview-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250%;
+  height: 250%;
+  border: 0;
+  transform: scale(0.4);
+  transform-origin: top left;
+  pointer-events: none;
+  background: #ffffff;
+}
+
+.preview-overlay-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.75rem;
+  background: linear-gradient(180deg, transparent 55%, rgba(3, 7, 18, 0.65) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.project-preview-box:hover .preview-overlay-link,
+.preview-overlay-link:focus-visible {
+  opacity: 1;
+}
+
+.preview-overlay-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Mini UI Preview para RoleplayWEB (rol.burgoslabs.es bloquea iframes con X-Frame-Options) */
+.rpg-preview-ui {
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  background: radial-gradient(circle at top right, rgba(217, 119, 6, 0.16), transparent 55%), #0b0f19;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+}
+
+.rpg-preview-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #232f48;
+  font-size: 0.74rem;
+}
+
+.rpg-brand {
+  font-weight: 800;
+  color: #fbbf24;
+  letter-spacing: 0.02em;
+}
+
+.rpg-tabs {
+  display: flex;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.rpg-tab-active {
+  color: #f8fafc;
+  background: rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+}
+
+.rpg-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+}
+
+.rpg-mini-card {
+  background: #131b2e;
+  border: 1px solid #232f48;
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.rpg-mini-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.2rem;
+}
+
+.rpg-mini-meta {
+  font-size: 0.64rem;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+}
+
+.rpg-stat-bar {
+  margin-top: 0.4rem;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.2);
+  overflow: hidden;
+}
+
+.rpg-stat-fill {
+  width: 78%;
+  height: 100%;
+  background: #10b981;
+}
+
+.rpg-preview-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #94a3b8;
 }
 
 /* Elementos internos reutilizables de los mockups */
@@ -1050,7 +1280,7 @@ img {
 .tech-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.38rem;
   background: var(--tag-bg);
   border: 1px solid var(--border-subtle);
   color: var(--tag-text);
@@ -1059,6 +1289,12 @@ img {
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   font-family: var(--font-mono);
+}
+
+.tech-tag svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .project-summary {
