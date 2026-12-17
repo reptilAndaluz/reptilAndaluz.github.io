@@ -122,8 +122,8 @@
   background: linear-gradient(90deg, rgba(251, 191, 36, 0.7), transparent);
 }
 
-[data-theme="light"] .conic-animated-bg {
-  background: conic-gradient(from 90deg at 50% 50%, #f59e0b 0%, #166534 50%, #f59e0b 100%);
+[data-theme="light"] .status-pill {
+  border-color: rgba(22, 101, 52, 0.25);
 }
 
 [data-theme="light"] .timeline-dot {
@@ -531,7 +531,7 @@ img {
   border: 2px solid var(--anil-light);
 }
 
-/* Badge 'Disponible para trabajar' con rotación de gradiente cónico */
+/* Badge 'Disponible para trabajar' con borde estático y punto indicador */
 .status-badge-container {
   display: inline-flex;
   align-items: center;
@@ -539,37 +539,18 @@ img {
 }
 
 .status-badge-container:hover {
-  transform: scale(1.05);
+  transform: translateY(-1px);
 }
 
-.conic-border-wrapper {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-  border-radius: 9999px;
-  padding: 1px;
-}
-
-.conic-animated-bg {
-  position: absolute;
-  inset: -1000%;
-  background: conic-gradient(from 90deg at 50% 50%, #818cf8 0%, #312e81 50%, #818cf8 100%);
-  animation: spin 3s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.conic-inner-content {
+.status-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.9rem;
+  padding: 0.38rem 0.9rem;
   background: var(--bg-conic-inner);
   color: var(--text-conic);
+  border: 1px solid rgba(129, 140, 248, 0.35);
   font-size: 0.82rem;
   font-weight: 600;
   border-radius: 9999px;
@@ -584,6 +565,7 @@ img {
   border-radius: 50%;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
   animation: pulse 2s infinite;
+  flex-shrink: 0;
 }
 
 @keyframes pulse {
@@ -593,12 +575,21 @@ img {
 }
 
 .hero-title {
-  font-size: 2.85rem;
+  font-size: 2.75rem;
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.15;
   color: var(--text-heading);
   margin-bottom: 1.5rem;
+}
+
+.hero-role-subtitle {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-secondary);
+  margin-top: 0.45rem;
 }
 
 .gradient-name {
@@ -1673,7 +1664,6 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .conic-animated-bg,
   .pulse-dot,
   .timeline-dot.active::before {
     animation: none !important;
