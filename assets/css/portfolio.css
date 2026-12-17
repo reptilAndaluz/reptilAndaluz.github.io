@@ -283,12 +283,6 @@
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="light"] .cert-badge {
-  color: #d97706;
-  background: rgba(251, 191, 36, 0.15);
-  border-color: rgba(245, 158, 11, 0.3);
-}
-
 [data-theme="light"] .theme-toggle-btn:hover {
   color: #d97706;
   background: rgba(251, 191, 36, 0.12);
@@ -306,11 +300,6 @@
 
 [data-theme="light"] .avatar-img {
   border-color: #f59e0b;
-}
-
-[data-theme="light"] .about-photo-img {
-  border-color: #e5e7eb;
-  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1);
 }
 
 [data-theme="light"] .footer-links-row a:hover {
@@ -1237,14 +1226,7 @@ img {
   font-size: 1rem;
   font-weight: 700;
   color: var(--text-heading);
-  margin-bottom: 0.35rem;
-}
-
-.stack-card-desc {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
 }
 
 /* Rejilla de Certificaciones */
@@ -1280,15 +1262,10 @@ img {
   margin-bottom: 0.65rem;
 }
 
-.cert-badge {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--anil-light);
-  background: var(--anil-subtle);
-  border: 1px solid rgba(99, 102, 241, 0.28);
-  padding: 0.18rem 0.55rem;
-  border-radius: 9999px;
+.cert-issuer {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .cert-date {
@@ -1305,12 +1282,6 @@ img {
   margin-bottom: 0.4rem;
 }
 
-.cert-desc {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
 .cert-tags {
   margin: 0.85rem 0 0 0;
 }
@@ -1319,7 +1290,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.75rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--border-subtle);
@@ -1429,54 +1400,27 @@ img {
 
 /* ── Sección Sobre Mí (#sobre-mi) ── */
 .about-content-layout {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 2.5rem;
-  align-items: center;
-  margin-top: 3rem;
-}
-
-@media (min-width: 768px) {
-  .about-content-layout {
-    flex-direction: row;
-    gap: 3.5rem;
-  }
+  margin-top: 2.25rem;
 }
 
 .about-text-column {
-  flex: 1;
+  max-width: 72ch;
   font-size: 1.05rem;
   color: var(--text-secondary);
   line-height: 1.7;
 }
 
 .about-text-column p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.about-text-column p:last-child {
+  margin-bottom: 0;
 }
 
 .about-text-column strong {
   color: var(--anil-light);
   font-weight: 600;
-}
-
-.about-photo-wrapper {
-  position: relative;
-  flex-shrink: 0;
-}
-
-.about-photo-img {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 1.25rem;
-  transform: rotate(3deg);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6);
-  transition: transform 0.3s ease;
-}
-
-.about-photo-img:hover {
-  transform: rotate(0deg) scale(1.03);
 }
 
 /* ── Footer estilo porfolio.dev ── */
